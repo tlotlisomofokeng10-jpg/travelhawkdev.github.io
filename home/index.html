@@ -5,334 +5,682 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title data-i18n-key="pageTitle">TravelHawk - Travel Smarter. Stay Safer.</title>
-    <link rel="icon" type="image/png" href="../favicon.png">
+    <meta name="description"
+        content="TravelHawk is your personal safety companion for exploring South Africa: real-time crime intelligence, Safe Navigation, Patrol Mode, Sentinel personal security, and Guardian SOS.">
+    <link rel="icon" type="image/png" href="../travelhawk-favicon.png?v=1">
 
-    <!-- Global Vanilla CSS Design System -->
-    <link rel="stylesheet" href="../global.css?v=11">
+    <!-- Global Tactile CSS Design System -->
+    <link rel="stylesheet" href="../global.css?v=28">
 
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
 
     <script>
-        // Set theme on initial load
         if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-            document.documentElement.classList.add('dark')
+            document.documentElement.classList.add('dark');
         } else {
-            document.documentElement.classList.remove('dark')
+            document.documentElement.classList.remove('dark');
         }
     </script>
 </head>
 
 <body>
 
-    <canvas id="cursor-canvas"></canvas>
-
     <!-- Header & Navigation -->
     <header id="site-header">
         <div class="container flex justify-between items-center py-4">
-            <a href="../" class="flex items-center space-x-2">
-                <img src="../Untitled%20design%20(9).png" alt="TravelHawk Logo" class="w-10 h-10">
-                <span class="text-2xl font-bold text-slate-800 dark:text-white">TravelHawk</span>
+            <a href="../" class="flex items-center space-x-2" style="flex-shrink: 0;">
+                <img src="../travelhawk-logo.png?v=1" alt="TravelHawk Logo" class="w-10 h-10 rounded-xl">
+                <span class="text-2xl font-extrabold"
+                    style="color: var(--text-dark); font-family: var(--font-display); white-space: nowrap;">TravelHawk</span>
             </a>
-            <div class="flex items-center space-x-4">
-                <nav class="hidden md:flex items-center space-x-8">
-                    <a href="#home" class="nav-link" data-i18n-key="navHome">Home</a>
+
+            <div class="flex items-center gap-4">
+                <nav aria-label="Primary" class="hidden md:flex items-center gap-6">
+                    <a href="#hawk-mode" class="nav-link" data-i18n-key="navHawkMode">Hawk Safety Modes</a>
                     <a href="#demo" class="nav-link" data-i18n-key="navDemo">Safety Planner</a>
-                    <a href="#features" class="nav-link" data-i18n-key="navFeatures">Features</a>
-                    <a href="#testimonials" class="nav-link" data-i18n-key="navTestimonials">Testimonials</a>
-                    <a href="#about" class="nav-link" data-i18n-key="navAbout">About</a>
+                    <a href="#app-showcase" class="nav-link" data-i18n-key="navFeatures">Showcase</a>
                     <a href="../contact/" class="nav-link" data-i18n-key="navContact">Contact</a>
                 </nav>
-                <a href="#download" class="hidden md:inline-block btn-primary magnetic-button">
-                    <span class="magnetic-content" data-i18n-key="downloadApp">Download App</span>
-                </a>
+
+                <a href="#download" class="hidden md:inline-block btn-duo" data-i18n-key="downloadApp">Download App</a>
+
                 <!-- Language Selector -->
                 <div class="relative">
-                    <select id="language-selector"></select>
+                    <label for="language-selector" class="hidden">Language</label>
+                    <select id="language-selector" aria-label="Select Language"></select>
                 </div>
-                <button id="theme-toggle" class="nav-link">
-                    <i data-lucide="sun" class="w-6 h-6 hidden dark:inline"></i>
-                    <i data-lucide="moon" class="w-6 h-6 dark:hidden"></i>
+
+                <button id="theme-toggle" class="nav-link" type="button" aria-label="Toggle color theme">
+                    <i data-lucide="sun" class="w-6 h-6 hidden dark:inline" aria-hidden="true"></i>
+                    <i data-lucide="moon" class="w-6 h-6 dark:hidden" aria-hidden="true"></i>
                 </button>
-                <button id="mobile-menu-btn" class="nav-link md:hidden">
-                    <i data-lucide="menu" class="w-6 h-6"></i>
+
+                <button id="mobile-menu-btn" class="nav-link md:hidden" type="button" popovertarget="mobile-menu"
+                    popovertargetaction="toggle" aria-controls="mobile-menu" aria-label="Open menu">
+                    <i data-lucide="menu" class="w-6 h-6" aria-hidden="true"></i>
                 </button>
             </div>
         </div>
-        <!-- Mobile Menu -->
-        <div id="mobile-menu">
-            <a href="#home" data-i18n-key="navHome">Home</a>
+
+        <!-- Native Popover Mobile Menu -->
+        <div id="mobile-menu" popover="auto">
+            <a href="#hawk-mode" data-i18n-key="navHawkMode">Hawk Safety Modes</a>
             <a href="#demo" data-i18n-key="navDemo">Safety Planner</a>
-            <a href="#features" data-i18n-key="navFeatures">Features</a>
-            <a href="#testimonials" data-i18n-key="navTestimonials">Testimonials</a>
-            <a href="#about" data-i18n-key="navAbout">About</a>
+            <a href="#app-showcase" data-i18n-key="navFeatures">Showcase</a>
             <a href="../contact/" data-i18n-key="navContact">Contact</a>
-            <a href="#download" class="btn-primary text-center mt-4" data-i18n-key="downloadApp">Download App</a>
+            <a href="#download" class="btn-duo mt-2 text-center" data-i18n-key="downloadApp">Download App</a>
         </div>
     </header>
 
     <main>
-        <!-- Hero Section -->
-        <section id="home" class="hero-bg">
-            <div class="container text-center text-white">
-                <h1 class="text-5xl md:text-6xl font-extrabold leading-tight hero-title" data-i18n-key="heroTitle">Travel Smarter. Stay Safer.</h1>
-                <p class="hero-subtitle" data-i18n-key="heroSubtitle">Your personal safety companion for exploring South Africa. Get real-time crime statistics, smart safe routing, and verified voice alerts right on your phone.</p>
-                <div class="mt-8 flex flex-wrap justify-center items-center gap-4">
-
-                    <a href="https://apps.apple.com/za/app/crimehawk/id6584519575" target="_blank" rel="noopener noreferrer" class="magnetic-button">
-                        <span class="magnetic-content">
-                            <img src="../app-store-badge.svg" alt="Download on the App Store" class="store-badge">
-                        </span>
-                    </a>
-                    <a href="https://play.google.com/store/apps/details?id=com.skeeptechnologies.crimehawk" target="_blank" rel="noopener noreferrer" class="magnetic-button">
-                        <span class="magnetic-content">
-                            <img src="../google-play-badge-new.svg" alt="Get it on Google Play" class="store-badge">
-                        </span>
-                    </a>
-                </div>
-            </div>
-        </section>
-
-        <!-- How It Works Section -->
-        <section id="how-it-works" class="py-32">
+        <!-- Hero Section (Duolingo-inspired 2-column split) -->
+        <section id="home" class="hero-duo">
             <div class="container">
-                <h2 class="section-title scroll-animate animated-title" data-i18n-key="getStartedTitle">Get Started in 3 Easy Steps</h2>
-                <p class="section-subtitle scroll-animate" data-i18n-key="getStartedSubtitle">Safety and awareness are just a few taps away.</p>
-                <div class="mt-12 grid md:grid-cols-3 gap-10">
-                    <div class="text-center scroll-animate">
-                        <div class="bg-color-2 rounded-full w-20 h-20 flex items-center justify-center mx-auto border">
-                            <i data-lucide="download" class="w-10 h-10 text-red-600"></i>
-                        </div>
-                        <h3 class="mt-6 text-xl font-bold" data-i18n-key="step1Title">1. Download the App</h3>
-                        <p class="mt-2 text-slate-400" data-i18n-key="step1Text">Available for free on both iOS and Android devices.</p>
-                    </div>
-                    <div class="text-center scroll-animate">
-                        <div class="bg-color-2 rounded-full w-20 h-20 flex items-center justify-center mx-auto border">
-                            <i data-lucide="map-pin" class="w-10 h-10 text-red-600"></i>
-                        </div>
-                        <h3 class="mt-6 text-xl font-bold" data-i18n-key="step2Title">2. Enable Location</h3>
-                        <p class="mt-2 text-slate-400" data-i18n-key="step2Text">Allow location services for automatic, real-time alerts as you move.</p>
-                    </div>
-                    <div class="text-center scroll-animate">
-                        <div class="bg-color-2 rounded-full w-20 h-20 flex items-center justify-center mx-auto border">
-                            <i data-lucide="shield-alert" class="w-10 h-10 text-red-600"></i>
-                        </div>
-                        <h3 class="mt-6 text-xl font-bold" data-i18n-key="step3Title">3. Receive Alerts</h3>
-                        <p class="mt-2 text-slate-400" data-i18n-key="step3Text">Get notified about crime hotspots, safe navigation directions, and spiking zones.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Interactive Route Safety Planner Demo Section -->
-        <section id="demo" class="py-32 bg-white dark:bg-slate-900 border">
-            <div class="container">
-                <h2 class="section-title scroll-animate animated-title" data-i18n-key="demoSectionTitle">Interactive Safety Routing</h2>
-                <p class="section-subtitle scroll-animate" data-i18n-key="demoSectionSubtitle">Experience the difference. Toggle below to compare a standard route with a TravelHawk safety-first route.</p>
-                
-                <div class="mt-12 route-demo-container scroll-animate">
-                    <!-- Left: Control & Details -->
-                    <div class="flex flex-col space-y-6">
-                        <div class="interactive-card">
-                            <h3 class="text-xl font-bold mb-4" data-i18n-key="demoControlTitle">Compare Routes</h3>
-                            <p class="text-sm text-slate-400 mb-6" data-i18n-key="demoControlDesc">Select a routing engine to see how TravelHawk actively reroutes you away from criminal activities, blue light syndicates, and spiking hazards.</p>
-                            
-                            <div class="flex gap-4">
-                                <button id="btn-standard-route" class="btn-primary w-full text-center" style="background-color: var(--text-muted); box-shadow: none;" data-i18n-key="standardEngine">Standard GPS</button>
-                                <button id="btn-safe-route" class="btn-primary w-full text-center" data-i18n-key="safeEngine">TravelHawk Safety Engine</button>
+                <div class="duo-split">
+                    <!-- Left: Visual App Preview -->
+                    <div class="duo-split-visual">
+                        <div class="flex flex-col items-center">
+                            <div class="route-planner-device" style="max-width: 225px; max-height: 58dvh;">
+                                <div class="device-notch"></div>
+                                <div class="device-screen" style="background-color: #0f172a;">
+                                    <img src="../screenshots/hero-home-current.png"
+                                        alt="TravelHawk Home Screen with Precincts, Hotspots, SOS, and Hawk Safety Modes"
+                                        class="w-full h-full" style="object-fit: cover; border-radius: 2rem;">
+                                </div>
                             </div>
                         </div>
-
-                        <!-- Info details card -->
-                        <div class="interactive-card" id="demo-details-card">
-                            <h4 class="text-lg font-bold mb-2" id="demo-details-title" data-i18n-key="selectRouteLabel">Select a Route above</h4>
-                            <p class="text-sm text-slate-400 mb-4" id="demo-details-subtitle">Click Standard GPS or TravelHawk Safety Engine to simulate calculations.</p>
-                            <div class="score-bar"><div class="score-bar-fill" id="demo-score-fill"></div></div>
-                            <div class="route-details-list" id="demo-details-list"></div>
-                        </div>
                     </div>
 
-                    <!-- Right: Mobile Device Simulation -->
-                    <div class="route-planner-device">
-                        <div class="device-notch"></div>
-                        <div class="device-screen">
-                            <div class="device-ui-overlay">
-                                <div class="device-search-bar">
-                                    <div class="search-input-group">
-                                        <div class="search-dot start"></div>
-                                        <div class="search-text">My Location (Cape Town CBD)</div>
-                                    </div>
-                                    <div class="search-input-group" style="border-top: 1px solid rgba(0,0,0,0.05); padding-top: 0.25rem;">
-                                        <div class="search-dot end"></div>
-                                        <div class="search-text">Cape Town International Airport</div>
+                    <!-- Right: Bold Copy & Tactile CTAs -->
+                    <div class="duo-split-text">
+                        <div class="hero-badge">
+                            <i data-lucide="radar" class="w-4 h-4" aria-hidden="true"></i>
+                            <span data-i18n-key="heroBadge">Personal Safety Engine for South Africa</span>
+                        </div>
+                        <h1 class="hero-title-duo" data-i18n-key="heroTitle">Travel Smarter. Stay Safer.</h1>
+                        <p class="hero-subtitle-duo" data-i18n-key="heroSubtitle">Real-time crime intelligence across
+                            1,162 police precincts, voice-guided safe navigation, Sentinel personal security, and
+                            instant Guardian SOS right on your phone.</p>
+
+                        <div class="flex flex-wrap items-center gap-4 mb-6 hero-cta-row">
+                            <a href="#hawk-mode" class="btn-duo btn-duo-green" data-i18n-key="exploreHawkMode">
+                                Explore Hawk Safety Modes
+                            </a>
+                            <a href="#demo" class="btn-duo-outline hero-demo-btn" data-i18n-key="trySafetyDemo">
+                                Try Route Demo
+                            </a>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-4 hero-store-row">
+                            <a href="https://apps.apple.com/za/app/crimehawk/id6584519575" target="_blank"
+                                rel="noopener noreferrer">
+                                <img src="../app-store-badge.svg" alt="Download on the App Store" class="store-badge">
+                            </a>
+                            <a href="https://play.google.com/store/apps/details?id=com.skeeptechnologies.crimehawk"
+                                target="_blank" rel="noopener noreferrer">
+                                <img src="../google-play-badge-new.svg" alt="Get it on Google Play" class="store-badge">
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Coverage Strip (Duolingo-style capability bar) -->
+        <section class="coverage-strip" aria-label="Platform highlights">
+            <div class="container">
+                <div class="coverage-grid">
+                    <div class="coverage-item">
+                        <i data-lucide="map" class="w-5 h-5 text-red-600" aria-hidden="true"></i>
+                        <span data-i18n-key="statPrecincts">1,162 Police Precincts</span>
+                    </div>
+                    <div class="coverage-item">
+                        <i data-lucide="shield" class="w-5 h-5" style="color: var(--color-duo-blue);"
+                            aria-hidden="true"></i>
+                        <span data-i18n-key="statModes">Navigation, Patrol &amp; Sentinel</span>
+                    </div>
+                    <div class="coverage-item">
+                        <i data-lucide="globe" class="w-5 h-5" style="color: var(--color-duo-green);"
+                            aria-hidden="true"></i>
+                        <span data-i18n-key="statLanguages">22 App Languages</span>
+                    </div>
+                    <div class="coverage-item">
+                        <i data-lucide="users" class="w-5 h-5" style="color: var(--color-duo-indigo);"
+                            aria-hidden="true"></i>
+                        <span data-i18n-key="statGuardians">Live SOS &amp; Guardians</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Section 1: Hawk Mode (Interactive 3-Mode Switcher) -->
+        <section id="hawk-mode" class="duo-section">
+            <div class="container">
+                <div class="text-center mb-6 scroll-animate">
+                    <h2 class="section-title" data-i18n-key="hawkModeTitle">Three ways Hawk Safety Modes protect you
+                    </h2>
+                    <p class="section-subtitle" data-i18n-key="hawkModeSubtitle">Switch between Safe Navigation,
+                        hands-free Patrol Mode, and active Sentinel personal security from one unified launcher.</p>
+
+                    <div class="mt-6">
+                        <div class="mode-tabs" role="tablist" aria-label="Hawk Safety Modes options">
+                            <button class="mode-tab-btn active" role="tab" aria-selected="true"
+                                data-mode-tab="navigation" type="button">
+                                <i data-lucide="navigation" class="w-5 h-5" style="color: var(--color-duo-green);"
+                                    aria-hidden="true"></i>
+                                <span data-i18n-key="tabNavigation">Safe Navigation</span>
+                            </button>
+                            <button class="mode-tab-btn" role="tab" aria-selected="false" data-mode-tab="patrol"
+                                type="button">
+                                <i data-lucide="radar" class="w-5 h-5" style="color: var(--color-duo-amber);"
+                                    aria-hidden="true"></i>
+                                <span data-i18n-key="tabPatrol">Patrol Mode</span>
+                            </button>
+                            <button class="mode-tab-btn" role="tab" aria-selected="false" data-mode-tab="sentinel"
+                                type="button">
+                                <i data-lucide="shield-alert" class="w-5 h-5" style="color: var(--color-duo-blue);"
+                                    aria-hidden="true"></i>
+                                <span data-i18n-key="tabSentinel">Sentinel Mode</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab Panel: Navigation -->
+                <div class="duo-split scroll-animate" id="panel-navigation" role="tabpanel">
+                    <div class="duo-split-text">
+                        <h3 class="duo-heading green" data-i18n-key="navModeHeading">Turn-by-turn routing that avoids
+                            danger</h3>
+                        <p class="duo-copy" data-i18n-key="navModeCopy">Powered by Mapbox 3D maps, TravelHawk scores
+                            every candidate route against local precinct crime data and active danger hotspots
+                            (including hijackings, smash-and-grabs, vehicle spiking, and more) so you can pick the
+                            safest path and hear spoken alerts as you drive.
+                        </p>
+                        <div class="feature-pill-list">
+                            <div class="feature-pill-item">
+                                <div class="feature-pill-icon"
+                                    style="background-color: rgba(88, 204, 2, 0.14); color: var(--color-duo-green);">
+                                    <i data-lucide="route" class="w-5 h-5" aria-hidden="true"></i>
+                                </div>
+                                <div>
+                                    <div class="font-extrabold" style="color: var(--text-dark);"
+                                        data-i18n-key="navBullet1Title">Route Risk Comparison</div>
+                                    <div class="text-sm text-slate-500" data-i18n-key="navBullet1Desc">Compare the
+                                        fastest path against the safest route with clear Safety Scores before you drive.
                                     </div>
                                 </div>
                             </div>
-                            
-                            <div class="device-map-container">
-                                <!-- SVG map simulation (Light Mapbox style) -->
-                                <svg class="svg-map" viewBox="0 -50 300 450">
-                                    <!-- River -->
-                                    <path d="M -20, 280 Q 100, 320 150, 280 T 320, 280" fill="none" stroke="#aadaff" stroke-width="25" stroke-linecap="round"/>
+                            <div class="feature-pill-item">
+                                <div class="feature-pill-icon"
+                                    style="background-color: rgba(88, 204, 2, 0.14); color: var(--color-duo-green);">
+                                    <i data-lucide="volume-2" class="w-5 h-5" aria-hidden="true"></i>
+                                </div>
+                                <div>
+                                    <div class="font-extrabold" style="color: var(--text-dark);"
+                                        data-i18n-key="navBullet2Title">Spoken Voice Warnings</div>
+                                    <div class="text-sm text-slate-500" data-i18n-key="navBullet2Desc">Natural Google
+                                        Cloud TTS alerts warn you before entering high-risk precincts or danger
+                                        hotspots.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="duo-split-visual">
+                        <div class="route-planner-device showcase-device-override">
+                            <div class="device-notch"></div>
+                            <div class="device-screen">
+                                <img src="../screenshots/route-planner-current.png"
+                                    alt="TravelHawk Safe Navigation route planner" class="showcase-img" loading="lazy">
+                            </div>
+                        </div>
+                    </div>
+                </div>
 
-                                    <!-- Parks -->
-                                    <path d="M 0,0 L 80,0 L 80,30 Q 40,30 0,60 Z" fill="#cde6c5"/>
-                                    <path d="M 180,60 L 280,60 L 280,120 Q 230,120 180,90 Z" fill="#cde6c5"/>
-                                    <path d="M 60,380 L 160,380 L 160,450 L 60,450 Z" fill="#cde6c5" stroke-linejoin="round"/>
+                <!-- Tab Panel: Patrol -->
+                <div class="duo-split hidden" id="panel-patrol" role="tabpanel">
+                    <div class="duo-split-text">
+                        <h3 class="duo-heading amber" data-i18n-key="patrolModeHeading">Always-on awareness without a
+                            destination</h3>
+                        <p class="duo-copy" data-i18n-key="patrolModeCopy">Just driving around town, riding in an
+                            e-hailing cab, or walking? Patrol Mode monitors your surroundings in the background by car,
+                            foot, or transit and speaks alerts the moment risk changes.</p>
+                        <div class="feature-pill-list">
+                            <div class="feature-pill-item">
+                                <div class="feature-pill-icon"
+                                    style="background-color: rgba(255, 150, 0, 0.14); color: var(--color-duo-amber);">
+                                    <i data-lucide="car" class="w-5 h-5" aria-hidden="true"></i>
+                                </div>
+                                <div>
+                                    <div class="font-extrabold" style="color: var(--text-dark);"
+                                        data-i18n-key="patrolBullet1Title">Transport-Aware Monitoring</div>
+                                    <div class="text-sm text-slate-500" data-i18n-key="patrolBullet1Desc">Tailored alert
+                                        distances and chimes for driving, walking, or public transit.</div>
+                                </div>
+                            </div>
+                            <div class="feature-pill-item">
+                                <div class="feature-pill-icon"
+                                    style="background-color: rgba(255, 150, 0, 0.14); color: var(--color-duo-amber);">
+                                    <i data-lucide="smartphone" class="w-5 h-5" aria-hidden="true"></i>
+                                </div>
+                                <div>
+                                    <div class="font-extrabold" style="color: var(--text-dark);"
+                                        data-i18n-key="patrolBullet2Title">Live Activities &amp; Dynamic Island</div>
+                                    <div class="text-sm text-slate-500" data-i18n-key="patrolBullet2Desc">See your
+                                        active precinct status and nearest hazard right on your Lock Screen and Dynamic
+                                        Island.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="duo-split-visual">
+                        <div class="route-planner-device showcase-device-override">
+                            <div class="device-notch"></div>
+                            <div class="device-screen">
+                                <img src="../screenshots/patrol-mode-current.png"
+                                    alt="TravelHawk Patrol Mode active monitoring" class="showcase-img" loading="lazy">
+                            </div>
+                        </div>
+                    </div>
+                </div>
 
-                                    <!-- Minor Grid Roads -->
-                                    <path d="M 20,0 L 20,450 M 60,0 L 60,450 M 100,0 L 100,450 M 120,0 L 120,450 M 160,0 L 160,450 M 180,0 L 180,450 M 200,0 L 200,450 M 220,0 L 220,450 M 260,0 L 260,450 M 280,0 L 280,450" stroke="#ffffff" stroke-width="2"/>
-                                    <path d="M 0,20 L 300,20 M 0,60 L 300,60 M 0,100 L 300,100 M 0,120 L 300,120 M 0,160 L 300,160 M 0,180 L 300,180 M 0,200 L 300,200 M 0,220 L 300,220 M 0,260 L 300,260 M 0,280 L 300,280 M 0,300 L 300,300 M 0,320 L 300,320 M 0,360 L 300,360 M 0,380 L 300,380 M 0,400 L 300,400 M 0,420 L 300,420" stroke="#ffffff" stroke-width="2"/>
+                <!-- Tab Panel: Sentinel -->
+                <div class="duo-split hidden" id="panel-sentinel" role="tabpanel">
+                    <div class="duo-split-text">
+                        <h3 class="duo-heading blue" data-i18n-key="sentinelModeHeading">Active personal security for
+                            every outing</h3>
+                        <p class="duo-copy" data-i18n-key="sentinelModeCopy">Sentinel watches over you with three
+                            dedicated protection modes. If you leave a Safe Zone, stray off your Trail Corridor, or miss
+                            a Transit Watch arrival, a 45-second Pre-Alarm escalates to your Guardians.</p>
+                        <div class="sentinel-grid mt-6">
+                            <div class="duo-card p-4">
+                                <i data-lucide="circle-dot" class="w-6 h-6 mb-2" style="color: var(--color-duo-blue);"
+                                    aria-hidden="true"></i>
+                                <div class="font-extrabold text-sm" style="color: var(--text-dark);"
+                                    data-i18n-key="sentinelSub1Title">Safe Zone</div>
+                                <p class="text-xs text-slate-500 mt-1" data-i18n-key="sentinelSub1Desc">Circular or
+                                    custom polygon geofence with dwell timer and arm-on-entry.</p>
+                            </div>
+                            <div class="duo-card p-4">
+                                <i data-lucide="footprints" class="w-6 h-6 mb-2" style="color: var(--color-duo-green);"
+                                    aria-hidden="true"></i>
+                                <div class="font-extrabold text-sm" style="color: var(--text-dark);"
+                                    data-i18n-key="sentinelSub2Title">Trail Corridor</div>
+                                <p class="text-xs text-slate-500 mt-1" data-i18n-key="sentinelSub2Desc">Draw or snap a
+                                    walking/running path with a 75m safety corridor.</p>
+                            </div>
+                            <div class="duo-card p-4">
+                                <i data-lucide="clock" class="w-6 h-6 mb-2" style="color: var(--color-duo-amber);"
+                                    aria-hidden="true"></i>
+                                <div class="font-extrabold text-sm" style="color: var(--text-dark);"
+                                    data-i18n-key="sentinelSub3Title">Transit Watch</div>
+                                <p class="text-xs text-slate-500 mt-1" data-i18n-key="sentinelSub3Desc">Destination trip
+                                    timer with automatic arrival detection and grace buffer.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="duo-split-visual">
+                        <div class="route-planner-device showcase-device-override">
+                            <div class="device-notch"></div>
+                            <div class="device-screen">
+                                <img src="../screenshots/sentinel-mode-current.png"
+                                    alt="TravelHawk Sentinel Mode Safe Zone setup" class="showcase-img" loading="lazy">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-                                    <!-- Major Roads Shadows/Outlines -->
-                                    <g stroke="#d1d5db" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none">
-                                        <path d="M 40,0 L 40,450" />
-                                        <path d="M 140,0 L 140,450" />
-                                        <path d="M 240,0 L 240,450" />
-                                        <path d="M 0,40 L 300,40" />
-                                        <path d="M 0,140 L 300,140" />
-                                        <path d="M 0,240 L 300,240" />
-                                        <path d="M 0,340 L 300,340" />
-                                    </g>
+        <!-- Section 2: Interactive Route Safety Planner & Voice Alerts -->
+        <section id="demo" class="duo-section alt-bg">
+            <div class="container">
+                <h2 class="section-title scroll-animate" data-i18n-key="demoSectionTitle">Interactive Safety Routing
+                </h2>
+                <p class="section-subtitle scroll-animate" data-i18n-key="demoSectionSubtitle">Tap any route on the map
+                    or inside the Directions sheet, switch travel modes, and inspect precinct risk scores.</p>
 
-                                    <!-- Major Roads Fills -->
-                                    <g stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none">
-                                        <path d="M 40,0 L 40,450" />
-                                        <path d="M 140,0 L 140,450" />
-                                        <path d="M 240,0 L 240,450" />
-                                        <path d="M 0,40 L 300,40" />
-                                        <path d="M 0,140 L 300,140" />
-                                        <path d="M 0,240 L 300,240" />
-                                        <path d="M 0,340 L 300,340" />
+                <!-- Mobile-only compact trip switcher right above the phone -->
+                <div class="mobile-trip-bar mt-6 justify-center gap-2" role="group" aria-label="Trip preset">
+                    <button type="button" class="mode-tab-btn active" data-trip-preset="muizenberg"
+                        style="padding: 0.45rem 1rem; font-size: 0.82rem; border: 1.5px solid var(--border-color);">Muizenberg</button>
+                    <button type="button" class="mode-tab-btn" data-trip-preset="airport"
+                        style="padding: 0.45rem 1rem; font-size: 0.82rem; border: 1.5px solid var(--border-color);">Airport</button>
+                </div>
+
+                <div class="mt-10 route-demo-container scroll-animate">
+                    <!-- Left: Interactive Route & Risk Controls -->
+                    <div class="flex flex-col space-y-5">
+                        <div class="duo-card compare-routes-card">
+                            <div class="flex justify-between items-center mb-3 flex-wrap gap-2">
+                                <h3 class="text-xl font-extrabold" data-i18n-key="demoControlTitle">Compare Candidate
+                                    Routes</h3>
+                                <div class="flex gap-2">
+                                    <button type="button" class="mode-tab-btn active" data-trip-preset="muizenberg"
+                                        style="padding: 0.35rem 0.75rem; font-size: 0.78rem; border: 1.5px solid var(--border-color);">Muizenberg</button>
+                                    <button type="button" class="mode-tab-btn" data-trip-preset="airport"
+                                        style="padding: 0.35rem 0.75rem; font-size: 0.78rem; border: 1.5px solid var(--border-color);">Airport</button>
+                                </div>
+                            </div>
+                            <p class="text-sm text-slate-500 mb-4" data-i18n-key="demoControlDesc">Select a candidate
+                                route below or tap a time badge directly on the phone map to compare travel time against
+                                precinct risk.</p>
+
+                            <div class="flex flex-col gap-3" id="left-route-cards">
+                                <button type="button" class="feature-pill-item text-left" data-select-route="safe"
+                                    style="cursor: pointer; border-color: var(--color-duo-green);">
+                                    <div class="feature-pill-icon"
+                                        style="background-color: rgba(88, 204, 2, 0.14); color: var(--color-duo-green);">
+                                        <i data-lucide="shield-check" class="w-5 h-5" aria-hidden="true"></i>
+                                    </div>
+                                    <div style="flex: 1;">
+                                        <div class="flex justify-between items-center gap-2">
+                                            <span class="font-extrabold text-sm" style="color: var(--text-dark);"
+                                                id="left-safe-title" dir="ltr" style="unicode-bidi: isolate;">18 min · M3, Main Road</span>
+                                            <span class="status-badge"
+                                                style="background-color: var(--color-duo-green);" data-i18n-key="demoBadgeSafest">Safest</span>
+                                        </div>
+                                        <div class="text-xs text-slate-500 mt-0.5" id="left-safe-sub">Risk Score: 1.4/10
+                                            · Avoids Steenberg &amp; hotspots</div>
+                                    </div>
+                                </button>
+
+                                <button type="button" class="feature-pill-item text-left" data-select-route="moderate"
+                                    style="cursor: pointer;">
+                                    <div class="feature-pill-icon"
+                                        style="background-color: rgba(245, 158, 11, 0.14); color: var(--color-duo-amber);">
+                                        <i data-lucide="alert-circle" class="w-5 h-5" aria-hidden="true"></i>
+                                    </div>
+                                    <div style="flex: 1;">
+                                        <div class="flex justify-between items-center gap-2">
+                                            <span class="font-extrabold text-sm" style="color: var(--text-dark);"
+                                                id="left-mod-title" dir="ltr" style="unicode-bidi: isolate;">22 min · Ladies Mile Rd</span>
+                                            <span class="status-badge"
+                                                style="background-color: var(--color-duo-amber);" data-i18n-key="demoBadgeModerate">Moderate</span>
+                                        </div>
+                                        <div class="text-xs text-slate-500 mt-0.5" id="left-mod-sub">Risk Score: 5.8/10
+                                            · Passes moderate risk areas</div>
+                                    </div>
+                                </button>
+
+                                <button type="button" class="feature-pill-item text-left" data-select-route="danger"
+                                    style="cursor: pointer;">
+                                    <div class="feature-pill-icon"
+                                        style="background-color: rgba(239, 68, 68, 0.14); color: var(--color-danger);">
+                                        <i data-lucide="shield-alert" class="w-5 h-5" aria-hidden="true"></i>
+                                    </div>
+                                    <div style="flex: 1;">
+                                        <div class="flex justify-between items-center gap-2">
+                                            <span class="font-extrabold text-sm" style="color: var(--text-dark);"
+                                                id="left-danger-title" dir="ltr" style="unicode-bidi: isolate;">23 min · De Waal Rd</span>
+                                            <span class="status-badge"
+                                                style="background-color: var(--color-danger);" data-i18n-key="demoBadgeHighRisk">High Risk</span>
+                                        </div>
+                                        <div class="text-xs text-slate-500 mt-0.5" id="left-danger-sub">Risk Score:
+                                            10.0/10 · Hijacking &amp; parking ambush</div>
+                                    </div>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="duo-card" id="demo-details-card">
+                            <div class="flex justify-between items-center mb-2">
+                                <h4 class="text-lg font-extrabold" id="demo-details-title" data-i18n-key="demoBreakdownTitle">Route Risk Breakdown</h4>
+                                <span class="score-value safe" id="demo-score-val">1.4/10</span>
+                            </div>
+                            <p class="text-sm text-slate-500 mb-3" id="demo-details-subtitle">Safest path via M3, Main
+                                Road avoids active hijacking and parking ambush hotspots.</p>
+                            <div class="score-bar">
+                                <div class="score-bar-fill" id="demo-score-fill"
+                                    style="width: 92%; background-color: var(--color-success);"></div>
+                            </div>
+                            <div class="route-details-list" id="demo-details-list"></div>
+                            <div class="mt-4">
+                                <button type="button" id="btn-inspect-risk" class="btn-duo-outline w-full"
+                                    style="padding: 0.65rem 1rem; font-size: 0.82rem;"><span data-i18n-key="demoInspectRiskBtn">Inspect Risk Details on Phone</span></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: App-Accurate Interactive Phone Simulation -->
+                    <div class="route-planner-device" dir="ltr" style="max-width: 260px; max-height: none;">
+                        <div class="device-notch"></div>
+                        <div class="device-screen">
+                            <!-- Live Alert Toast (shown during GO simulation) -->
+                            <div id="sim-alert-toast" class="sim-alert-toast hidden">Parking Ambush Zone Nearby</div>
+
+                            <!-- Map Area -->
+                            <div class="device-map-container" style="background-color: #eef2ec;">
+                                <svg class="svg-map" viewBox="0 0 300 320" preserveAspectRatio="xMidYMid slice"
+                                    aria-label="Interactive TravelHawk route planner map">
+                                    <!-- Map background & parks -->
+                                    <rect x="0" y="0" width="300" height="320" fill="#eef2ec" />
+                                    <path d="M 0,0 L 110,0 L 95,120 L 0,140 Z" fill="#cde6c5" />
+                                    <path d="M 190,190 L 300,170 L 300,320 L 180,320 Z" fill="#cde6c5" />
+                                    <path d="M 220,250 Q 260,260 300,245 L 300,320 L 200,320 Z" fill="#93d5f5" />
+
+                                    <!-- High-risk precinct tint -->
+                                    <polygon id="sim-precinct-poly" points="150,90 265,95 255,235 160,235"
+                                        fill="rgba(239, 68, 68, 0.14)" stroke="rgba(239, 68, 68, 0.45)"
+                                        stroke-width="1.5" />
+
+                                    <!-- Roads -->
+                                    <g stroke="#ffffff" stroke-width="4" fill="none" stroke-linecap="round">
+                                        <path d="M 0,70 L 300,65" />
+                                        <path d="M 0,150 L 300,150" />
+                                        <path d="M 0,230 L 300,225" />
+                                        <path d="M 85,0 L 85,320" />
+                                        <path d="M 170,0 L 170,320" />
+                                        <path d="M 245,0 L 245,320" />
                                     </g>
 
                                     <!-- Danger Hotspots -->
-                                    <g transform="translate(140,140)">
-                                        <circle cx="0" cy="0" r="14" class="hotspot-bg" />
-                                        <path d="M-6,2 Q0,-4 6,2" stroke="#f97316" stroke-width="2" fill="none"/>
-                                        <circle cx="-3" cy="-1" r="1.5" fill="#f97316"/>
-                                        <circle cx="3" cy="-1" r="1.5" fill="#f97316"/>
+                                    <g id="sim-hotspot-1" transform="translate(215,145)">
+                                        <circle cx="0" cy="0" r="14" fill="rgba(236, 72, 153, 0.25)" />
+                                        <circle cx="0" cy="0" r="5" fill="#ec4899" />
                                     </g>
-                                    <g transform="translate(140,240)">
-                                        <circle cx="0" cy="0" r="14" class="hotspot-bg" />
-                                        <path d="M-6,2 Q0,-4 6,2" stroke="#f97316" stroke-width="2" fill="none"/>
-                                        <circle cx="-3" cy="-1" r="1.5" fill="#f97316"/>
-                                        <circle cx="3" cy="-1" r="1.5" fill="#f97316"/>
-                                    </g>
-                                    <g transform="translate(240,240)">
-                                        <circle cx="0" cy="0" r="14" class="hotspot-bg" />
-                                        <path d="M-6,2 Q0,-4 6,2" stroke="#f97316" stroke-width="2" fill="none"/>
-                                        <circle cx="-3" cy="-1" r="1.5" fill="#f97316"/>
-                                        <circle cx="3" cy="-1" r="1.5" fill="#f97316"/>
+                                    <g id="sim-hotspot-2" transform="translate(205,205)">
+                                        <circle cx="0" cy="0" r="14" fill="rgba(239, 68, 68, 0.25)" />
+                                        <circle cx="0" cy="0" r="5" fill="#ef4444" />
                                     </g>
 
-                                    <!-- Dangerous Path (exactly traces Major Roads) -->
-                                    <path id="danger-route" d="M 40,40 L 140,40 L 140,240 L 240,240 L 240,340" class="map-route-line" stroke="#ef4444" stroke-linejoin="round" stroke-linecap="round" />
-                                    
-                                    <!-- Safe Path (exactly traces Major Roads) -->
-                                    <path id="safe-route" d="M 40,40 L 40,340 L 240,340" class="map-route-line active" stroke="#22c55e" stroke-linejoin="round" stroke-linecap="round" />
-                                    
-                                    <!-- Pins -->
-                                    <!-- Start pin -->
-                                    <g transform="translate(40,40)">
-                                        <g class="map-pin">
-                                            <!-- Outer pulse -->
-                                            <circle cx="0" cy="0" r="16" fill="#3b82f6" opacity="0.2" />
-                                            <!-- White border -->
-                                            <circle cx="0" cy="0" r="8" fill="#ffffff" stroke="#e5e7eb" stroke-width="1" />
-                                            <!-- Inner dot -->
-                                            <circle cx="0" cy="0" r="5" fill="#3b82f6" />
-                                        </g>
-                                    </g>
-                                    
-                                    <g class="map-pin-label" transform="translate(40,15)">
-                                        <rect x="-25" y="-12" width="50" height="20" rx="10" fill="white" stroke="#e5e7eb" stroke-width="1" style="box-shadow: 0 2px 4px rgba(0,0,0,0.1);" />
-                                        <text x="0" y="2" font-family="sans-serif" font-size="10" font-weight="bold" fill="#1e293b" text-anchor="middle">Start</text>
+                                    <!-- Candidate Routes (all 3 visible, active highlighted) -->
+                                    <path id="sim-path-danger" d="M 95,65 L 215,65 L 215,215 L 185,265" fill="none"
+                                        stroke="#ef4444" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"
+                                        opacity="0.45" />
+                                    <path id="sim-path-moderate" d="M 95,65 L 170,110 L 170,225 L 185,265" fill="none"
+                                        stroke="#f59e0b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"
+                                        opacity="0.55" />
+                                    <path id="sim-path-safe" d="M 95,65 L 85,150 L 90,245 L 185,265" fill="none"
+                                        stroke="#22c55e" stroke-width="6.5" stroke-linecap="round"
+                                        stroke-linejoin="round" opacity="1" />
+
+                                    <!-- Start & Destination Pins -->
+                                    <g id="sim-start-pin" transform="translate(95,65)">
+                                        <circle cx="0" cy="0" r="8" fill="#ffffff" stroke="#cbd5e1"
+                                            stroke-width="1.5" />
+                                        <circle cx="0" cy="0" r="5" fill="#2563eb" />
                                     </g>
 
-                                    <!-- End pin -->
-                                    <g transform="translate(240,340)">
-                                        <g class="map-pin">
-                                            <!-- Drop shadow -->
-                                            <ellipse cx="0" cy="2" rx="7" ry="3" fill="rgba(0,0,0,0.2)" />
-                                            <!-- Red teardrop -->
-                                            <path d="M0,0 C-12,-12 -16,-24 0,-40 C16,-24 12,-12 0,0 Z" fill="#ef4444" />
-                                            <!-- White center -->
-                                            <circle cx="0" cy="-24" r="6" fill="white" />
-                                            <!-- Inner dot -->
-                                            <circle cx="0" cy="-24" r="2.5" fill="#ef4444" />
-                                        </g>
+                                    <g id="sim-end-pin" transform="translate(185,265)">
+                                        <circle cx="0" cy="0" r="9" fill="#2563eb" stroke="#ffffff" stroke-width="2" />
                                     </g>
 
-                                    <g class="map-pin-label" transform="translate(240,290)">
-                                        <rect x="-35" y="-12" width="70" height="20" rx="10" fill="white" stroke="#e5e7eb" stroke-width="1" style="box-shadow: 0 2px 4px rgba(0,0,0,0.1);" />
-                                        <text x="0" y="2" font-family="sans-serif" font-size="10" font-weight="bold" fill="#1e293b" text-anchor="middle">Airport</text>
+                                    <!-- Animated Driver Puck for GO simulation -->
+                                    <circle id="sim-driver-dot" cx="95" cy="65" r="6.5" fill="#0ea5e9" stroke="#ffffff"
+                                        stroke-width="2" opacity="0" />
+
+                                    <!-- Interactive Map Route Pills -->
+                                    <g id="pill-wrap-safe" class="sim-map-pill" data-select-route="safe"
+                                        transform="translate(52, 162)">
+                                        <rect x="0" y="0" width="54" height="20" rx="10" fill="#16a34a" stroke="#ffffff"
+                                            stroke-width="1.5" />
+                                        <text x="27" y="13.5" font-family="sans-serif" font-size="9.5"
+                                            font-weight="bold" fill="#ffffff" text-anchor="middle"
+                                            id="pill-safe-text">18 min</text>
+                                    </g>
+                                    <g id="pill-wrap-moderate" class="sim-map-pill" data-select-route="moderate"
+                                        transform="translate(142, 138)">
+                                        <rect x="0" y="0" width="54" height="20" rx="10" fill="#d97706" stroke="#ffffff"
+                                            stroke-width="1.5" />
+                                        <text x="27" y="13.5" font-family="sans-serif" font-size="9.5"
+                                            font-weight="bold" fill="#ffffff" text-anchor="middle" id="pill-mod-text">22
+                                            min</text>
+                                    </g>
+                                    <g id="pill-wrap-danger" class="sim-map-pill" data-select-route="danger"
+                                        transform="translate(198, 95)">
+                                        <rect x="0" y="0" width="54" height="20" rx="10" fill="#dc2626" stroke="#ffffff"
+                                            stroke-width="1.5" />
+                                        <text x="27" y="13.5" font-family="sans-serif" font-size="9.5"
+                                            font-weight="bold" fill="#ffffff" text-anchor="middle"
+                                            id="pill-danger-text">23 min</text>
                                     </g>
                                 </svg>
                             </div>
 
-                            <div class="device-bottom-card" id="device-card">
-                                <div class="route-score-meter">
-                                    <span class="text-sm font-semibold" data-i18n-key="routeSafetyScore">Route Safety Score</span>
-                                    <span class="score-value" id="demo-score-val">-</span>
+                            <!-- Directions Bottom Sheet -->
+                            <div class="sim-sheet">
+                                <div class="sim-sheet-handle"></div>
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="font-extrabold text-sm" data-i18n-key="demoDirections">Directions</span>
+                                    <span class="text-xs font-bold text-slate-400" id="sim-dest-label">Muizenberg</span>
                                 </div>
-                                <div class="score-bar"><div class="score-bar-fill" id="device-score-fill"></div></div>
+
+                                <div class="sim-from-to-box" id="sim-from-to">My Location -> Muizenberg Water Slides
+                                </div>
+
+                                <div class="sim-mode-row" role="group" aria-label="Travel mode">
+                                    <button type="button" class="sim-mode-pill active"
+                                        data-travel-mode="drive" data-i18n-key="demoDrive">Drive</button>
+                                    <button type="button" class="sim-mode-pill" data-travel-mode="walk" data-i18n-key="demoWalk">Walk</button>
+                                    <button type="button" class="sim-mode-pill" data-travel-mode="ride" data-i18n-key="demoRide">Ride</button>
+                                </div>
+
+                                <div class="sim-route-card-mini safe" id="phone-route-card">
+                                    <div class="flex justify-between items-center gap-2">
+                                        <div>
+                                            <div class="flex items-center gap-1.5">
+                                                <span class="font-extrabold text-sm" id="phone-card-time">18 min</span>
+                                                <button type="button" class="sim-info-btn" id="phone-info-btn"
+                                                    aria-label="View route risk breakdown">i</button>
+                                            </div>
+                                            <div class="text-xs text-slate-500" id="phone-card-meta">11.4 km · M3, Main
+                                                Road</div>
+                                        </div>
+                                        <button type="button" class="sim-go-btn" id="phone-go-btn" data-i18n-key="demoGo">GO</button>
+                                    </div>
+                                </div>
                             </div>
 
+                            <!-- Route Risk Explainer Overlay (matches real app sheet) -->
+                            <div id="sim-risk-overlay" class="sim-risk-overlay hidden">
+                                <div class="sim-sheet-handle"></div>
+                                <div class="flex justify-between items-center gap-2">
+                                    <div class="font-extrabold text-sm" id="overlay-road-title">M3, Main Road</div>
+                                    <button type="button" id="close-risk-overlay" class="sim-close-btn"
+                                        aria-label="Close risk breakdown" data-i18n-key="demoClose">Close</button>
+                                </div>
+                                <div class="sim-score-pill" id="overlay-score-box"
+                                    style="background-color: rgba(34, 197, 94, 0.12); color: #15803d;">
+                                    Risk Score: 1.4/10
+                                </div>
+                                <div class="font-extrabold text-xs" data-i18n-key="demoWarningsLabel">Warnings</div>
+                                <div id="overlay-warnings" class="flex flex-col gap-2"></div>
+                                <div class="font-extrabold text-xs" data-i18n-key="demoPrecinctSummaryLabel">Precinct Summary</div>
+                                <div class="sim-precinct-card">
+                                    <div class="sim-precinct-card-head">
+                                        <span id="overlay-precinct-name">DIEPRIVIER</span>
+                                        <span id="overlay-precinct-total" style="color: #15803d;">Low Risk</span>
+                                    </div>
+                                    <div class="text-slate-500" id="overlay-precinct-detail">Avoids Steenberg high-risk
+                                        corridor and active parking ambush markers.</div>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- Voice Alerts Sound Demo Container -->
+
+                <!-- Voice Alerts Sound Demo -->
                 <div class="voice-demo-card scroll-animate">
-                    <h3 class="text-2xl font-bold text-center" data-i18n-key="voiceAlertsDemoTitle">Hear the Hawk in Action</h3>
-                    <p class="text-sm text-slate-400 text-center mt-2 max-w-lg mx-auto" data-i18n-key="voiceAlertsDemoSubtitle">TravelHawk guides you in real-time. Listen to simulated safety announcements triggered during navigation.</p>
-                    
-                    <div class="wave-container" id="visualizer-wave">
-                        <!-- 30 audio wave bars -->
-                        <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
-                        <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
-                        <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
-                        <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
-                        <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
-                        <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+                    <h3 class="text-2xl font-extrabold text-center" data-i18n-key="voiceAlertsDemoTitle">Hear the Hawk
+                        in Action</h3>
+                    <p class="text-sm text-slate-500 text-center mt-2 max-w-2xl mx-auto"
+                        data-i18n-key="voiceAlertsDemoSubtitle">TravelHawk guides you in real-time. Listen to simulated
+                        safety announcements triggered during navigation.</p>
+
+                    <div class="wave-container" id="visualizer-wave" aria-hidden="true">
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
                     </div>
 
                     <div class="voice-list">
                         <div class="voice-item">
                             <div class="voice-item-info">
-                                <span class="voice-item-title" data-i18n-key="voiceSpikeTitle">Vehicle Spiking Warning</span>
-                                <span class="voice-item-desc" data-i18n-key="voiceSpikeDesc">Alert triggers approaching high-risk highways</span>
+                                <span class="voice-item-title" data-i18n-key="voiceSpikeTitle">Vehicle Spiking
+                                    Warning</span>
+                                <span class="voice-item-desc" data-i18n-key="voiceSpikeDesc">Alert triggers approaching
+                                    high-risk highways</span>
                             </div>
-                            <button class="voice-play-btn" data-voice-key="spiking_alert" aria-label="Play Spiking Warning">
-                                <i data-lucide="play" class="w-5 h-5"></i>
+                            <button type="button" class="voice-play-btn" data-voice-key="spiking_alert"
+                                aria-label="Play Spiking Warning">
+                                <i data-lucide="play" class="w-5 h-5" aria-hidden="true"></i>
                             </button>
                         </div>
                         <div class="voice-item">
                             <div class="voice-item-info">
-                                <span class="voice-item-title" data-i18n-key="voicePrecinctTitle">Precinct Entry Assessment</span>
-                                <span class="voice-item-desc" data-i18n-key="voicePrecinctDesc">Announces localized risk values for police precincts</span>
+                                <span class="voice-item-title" data-i18n-key="voicePrecinctTitle">Precinct Entry
+                                    Assessment</span>
+                                <span class="voice-item-desc" data-i18n-key="voicePrecinctDesc">Announces localized risk
+                                    values for police precincts</span>
                             </div>
-                            <button class="voice-play-btn" data-voice-key="precinct_alert" aria-label="Play Precinct Warning">
-                                <i data-lucide="play" class="w-5 h-5"></i>
+                            <button type="button" class="voice-play-btn" data-voice-key="precinct_alert"
+                                aria-label="Play Precinct Warning">
+                                <i data-lucide="play" class="w-5 h-5" aria-hidden="true"></i>
                             </button>
                         </div>
                         <div class="voice-item">
                             <div class="voice-item-info">
-                                <span class="voice-item-title" data-i18n-key="voiceHijackingTitle">Hijacking Hotspot Alert</span>
-                                <span class="voice-item-desc" data-i18n-key="voiceHijackingDesc">Warns of known active hijacking zones ahead</span>
+                                <span class="voice-item-title" data-i18n-key="voiceHijackingTitle">Hijacking Hotspot
+                                    Alert</span>
+                                <span class="voice-item-desc" data-i18n-key="voiceHijackingDesc">Warns of known active
+                                    hijacking zones ahead</span>
                             </div>
-                            <button class="voice-play-btn" data-voice-key="hijacking_alert" aria-label="Play Hijacking Warning">
-                                <i data-lucide="play" class="w-5 h-5"></i>
+                            <button type="button" class="voice-play-btn" data-voice-key="hijacking_alert"
+                                aria-label="Play Hijacking Warning">
+                                <i data-lucide="play" class="w-5 h-5" aria-hidden="true"></i>
                             </button>
                         </div>
                         <div class="voice-item">
                             <div class="voice-item-info">
-                                <span class="voice-item-title" data-i18n-key="voiceNavigationIntroTitle">Navigation Starting Voice</span>
-                                <span class="voice-item-desc" data-i18n-key="voiceNavigationIntroDesc">Greeting spoken as Mapbox routing initiates</span>
+                                <span class="voice-item-title" data-i18n-key="voiceNavigationIntroTitle">Navigation
+                                    Starting Voice</span>
+                                <span class="voice-item-desc" data-i18n-key="voiceNavigationIntroDesc">Greeting spoken
+                                    as Mapbox routing initiates</span>
                             </div>
-                            <button class="voice-play-btn" data-voice-key="intro_alert" aria-label="Play Navigation Intro">
-                                <i data-lucide="play" class="w-5 h-5"></i>
+                            <button type="button" class="voice-play-btn" data-voice-key="intro_alert"
+                                aria-label="Play Navigation Intro">
+                                <i data-lucide="play" class="w-5 h-5" aria-hidden="true"></i>
                             </button>
                         </div>
                     </div>
@@ -340,245 +688,290 @@
             </div>
         </section>
 
-        <!-- Real-World Routing Section -->
-        <section id="real-world-routing" class="py-32 bg-white dark:bg-slate-900 border-t">
+        <!-- Section 4: Guardian Network, Live SOS & Forensic Archive -->
+        <section id="guardians" class="duo-section">
             <div class="container">
-                <h2 class="section-title scroll-animate animated-title text-center" data-i18n-key="routingRealWorldTitle">Routing in the Wild</h2>
-                <p class="section-subtitle scroll-animate text-center mb-16" data-i18n-key="routingRealWorldSubtitle">See how the TravelHawk navigation system guides you safely through real street-level scenarios.</p>
-                
-                <div class="showcase-grid">
-                    <!-- Feature 1: Video -->
-                    <div class="showcase-item scroll-animate">
-                        <div class="showcase-device">
-                            <video src="../screenshots/e06a04ad-32db-43c0-9b20-84feef832faf.MP4" controls playsinline class="w-full max-w-lg rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700"></video>
-                        </div>
-                        <div class="showcase-content">
-                            <h3 class="text-2xl font-bold mb-4" data-i18n-key="routingVideoTitle">Dynamic Rerouting</h3>
-                            <p class="text-slate-600 dark:text-slate-300" data-i18n-key="routingVideoText">Watch the navigation engine instantly recalculate your path the moment a new threat is reported on your current trajectory.</p>
-                        </div>
-                    </div>
-
-                    <!-- Feature 2: Screenshot 1 -->
-                    <div class="showcase-item reverse scroll-animate">
-                        <div class="showcase-device">
-                            <div class="route-planner-device showcase-device-override">
-                                <div class="device-notch"></div>
-                                <div class="device-screen">
-                                    <img src="../screenshots/IMG_2344.PNG" alt="Safe Route Analysis" class="showcase-img">
+                <div class="duo-split reverse scroll-animate">
+                    <div class="duo-split-visual">
+                        <div class="duo-card">
+                            <div class="flex items-center gap-4 mb-6">
+                                <div class="w-12 h-12 rounded-2xl flex items-center justify-center text-white"
+                                    style="background-color: var(--color-primary);">
+                                    <i data-lucide="siren" class="w-6 h-6" aria-hidden="true"></i>
+                                </div>
+                                <div>
+                                    <div class="font-extrabold text-lg" style="color: var(--text-dark);" data-i18n-key="guardianCardTitle">Guardian Network</div>
+                                    <div class="text-xs font-bold text-slate-400" data-i18n-key="guardianCardSubtitle">Mutual QR Pairing &amp; Live Tracking</div>
+                                </div>
+                            </div>
+                            <div class="feature-pill-list">
+                                <div class="feature-pill-item">
+                                    <div class="feature-pill-icon"
+                                        style="background-color: rgba(220, 38, 38, 0.12); color: var(--color-primary);">
+                                        <i data-lucide="qr-code" class="w-5 h-5" aria-hidden="true"></i>
+                                    </div>
+                                    <div>
+                                        <div class="font-extrabold text-sm" style="color: var(--text-dark);" data-i18n-key="guardianPill1Title">Guardian Key &amp; QR Pass</div>
+                                        <div class="text-xs text-slate-500" data-i18n-key="guardianPill1Desc">Pair trusted contacts in seconds and send test pings anytime.</div>
+                                    </div>
+                                </div>
+                                <div class="feature-pill-item">
+                                    <div class="feature-pill-icon"
+                                        style="background-color: rgba(99, 102, 241, 0.12); color: var(--color-duo-indigo);">
+                                        <i data-lucide="radio" class="w-5 h-5" aria-hidden="true"></i>
+                                    </div>
+                                    <div>
+                                        <div class="font-extrabold text-sm" style="color: var(--text-dark);" data-i18n-key="guardianPill2Title">Live Tracking Links</div>
+                                        <div class="text-xs text-slate-500" data-i18n-key="guardianPill2Desc">Guardians open real-time map tracking via instant push alerts or tracking links.</div>
+                                    </div>
+                                </div>
+                                <div class="feature-pill-item">
+                                    <div class="feature-pill-icon"
+                                        style="background-color: rgba(16, 185, 129, 0.12); color: var(--color-success);">
+                                        <i data-lucide="bell-ring" class="w-5 h-5" aria-hidden="true"></i>
+                                    </div>
+                                    <div>
+                                        <div class="font-extrabold text-sm" style="color: var(--text-dark);" data-i18n-key="guardianPill3Title">Floating SOS &amp; Instant Alerts</div>
+                                        <div class="text-xs text-slate-500" data-i18n-key="guardianPill3Desc">Trigger an SOS from any tab with instant in-app banners and critical Guardian notifications.</div>
+                                    </div>
                                 </div>
                             </div>
                         </div>
-                        <div class="showcase-content">
-                            <h3 class="text-2xl font-bold mb-4" data-i18n-key="routingScreenshot1Title">Active Threat Detection</h3>
-                            <p class="text-slate-600 dark:text-slate-300" data-i18n-key="routingScreenshot1Text">The engine continuously scans your route for spikes, hijack zones, and localized crime, ensuring your path is physically secure.</p>
-                        </div>
                     </div>
 
-                    <!-- Feature 3: Screenshot 2 -->
-                    <div class="showcase-item scroll-animate">
-                        <div class="showcase-device">
-                            <div class="route-planner-device showcase-device-override">
-                                <div class="device-notch"></div>
-                                <div class="device-screen">
-                                    <img src="../screenshots/IMG_2380%203.PNG" alt="Detailed Navigation" class="showcase-img">
-                                </div>
-                            </div>
-                        </div>
-                        <div class="showcase-content">
-                            <h3 class="text-2xl font-bold mb-4" data-i18n-key="routingScreenshot2Title">Turn-by-Turn Safety</h3>
-                            <p class="text-slate-600 dark:text-slate-300" data-i18n-key="routingScreenshot2Text">Powered by Mapbox, you get reliable, industry-leading navigation instructions augmented with our proprietary safety data layers.</p>
-                        </div>
-                    </div>
-
-                    <!-- Feature 4: Screenshot 3 -->
-                    <div class="showcase-item reverse scroll-animate">
-                        <div class="showcase-device">
-                            <div class="route-planner-device showcase-device-override">
-                                <div class="device-notch"></div>
-                                <div class="device-screen">
-                                    <img src="../screenshots/IMG_2381%202.PNG" alt="Alternative Safe Routes" class="showcase-img">
-                                </div>
-                            </div>
-                        </div>
-                        <div class="showcase-content">
-                            <h3 class="text-2xl font-bold mb-4" data-i18n-key="routingScreenshot3Title">Smart Alternatives</h3>
-                            <p class="text-slate-600 dark:text-slate-300" data-i18n-key="routingScreenshot3Text">Always have a choice. TravelHawk presents you with the fastest route alongside the statistically safest alternatives for your journey.</p>
-                        </div>
+                    <div class="duo-split-text">
+                        <h2 class="duo-heading crimson" data-i18n-key="guardianTitle">Your trusted circle, one tap away
+                        </h2>
+                        <p class="duo-copy" data-i18n-key="guardianCopy">The Floating SOS button stays accessible across
+                            every tab. Pair with family or colleagues using your unique Guardian Key or QR Pass so they
+                            receive live location updates, real-time tracking links, and instant SOS alerts.</p>
+                        <a href="#download" class="btn-duo" data-i18n-key="getGuardianReady">Get Protected Today</a>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Inside the App Section -->
-        <section id="app-showcase" class="py-32 bg-slate-50 dark:bg-slate-800">
+        <!-- Section 5: Real-World Routing & Inside the Hawk -->
+        <section id="app-showcase" class="duo-section alt-bg">
             <div class="container">
-                <h2 class="section-title scroll-animate animated-title text-center" data-i18n-key="showcaseTitle">Inside the Hawk</h2>
-                <p class="section-subtitle scroll-animate text-center mb-16" data-i18n-key="showcaseSubtitle">Experience the comprehensive safety tools designed to keep you secure on every journey.</p>
-                
+                <h2 class="section-title scroll-animate" data-i18n-key="showcaseTitle">Inside the Hawk</h2>
+                <p class="section-subtitle scroll-animate mb-16" data-i18n-key="showcaseSubtitle">Experience the
+                    comprehensive safety tools designed to keep you secure on every journey.</p>
+
                 <div class="showcase-grid">
-                    <!-- Feature 1: Dashcam Alerts -->
-                    <div class="showcase-item scroll-animate">
+                    <!-- Overview Story Video -->
+                    <div class="showcase-item reverse scroll-animate">
                         <div class="showcase-device">
-                            <div class="route-planner-device showcase-device-override">
-                                <div class="device-notch"></div>
-                                <div class="device-screen">
-                                    <img src="../screenshots/IMG_2260.PNG" alt="Dashcam Alert" class="showcase-img">
-                                </div>
-                            </div>
+                            <video src="../screenshots/travelhawk-overview.mp4?v=2"
+                                poster="../screenshots/travelhawk-overview-poster.jpg" controls playsinline
+                                preload="metadata" class="rounded-2xl border shadow-lg"
+                                style="max-height: 440px; width: auto; max-width: 100%;"></video>
                         </div>
                         <div class="showcase-content">
-                            <h3 class="text-2xl font-bold mb-4" data-i18n-key="showcase1Title">Incident Alerts</h3>
-                            <p class="text-slate-600 dark:text-slate-300" data-i18n-key="showcase1Text">Stay informed with instant push notifications and dashcam footage of localized incidents, empowering you to avoid developing hotspots and traffic hazards.</p>
+                            <h3 class="text-2xl font-extrabold mb-3" data-i18n-key="overviewVideoTitle">Built for Every
+                                Journey</h3>
+                            <p class="text-slate-600" data-i18n-key="overviewVideoText">Whether you are heading out
+                                late, traveling across provinces, or running in your neighborhood, TravelHawk keeps
+                                real-time safety intelligence and Sentinel protection in your pocket.</p>
                         </div>
                     </div>
 
-                    <!-- Feature 2: National Heatmaps -->
+                    <!-- In-Car Navigation Video -->
+                    <div class="showcase-item scroll-animate">
+                        <div class="showcase-device">
+                            <video src="../screenshots/e06a04ad-32db-43c0-9b20-84feef832faf.MP4"
+                                poster="../screenshots/incar-nav-poster.jpg" controls playsinline
+                                preload="metadata" class="rounded-2xl border"
+                                style="max-height: 440px; width: auto; max-width: 100%;"></video>
+                        </div>
+                        <div class="showcase-content">
+                            <h3 class="text-2xl font-extrabold mb-3" data-i18n-key="routingVideoTitle">Live In-Car
+                                Navigation</h3>
+                            <p class="text-slate-600" data-i18n-key="routingVideoText">See TravelHawk in action on the
+                                road, delivering real-time turn-by-turn guidance with active safety alerts as you drive.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Incident Alerts -->
                     <div class="showcase-item reverse scroll-animate">
                         <div class="showcase-device">
                             <div class="route-planner-device showcase-device-override">
                                 <div class="device-notch"></div>
                                 <div class="device-screen">
-                                    <img src="../screenshots/IMG_2384.PNG" alt="National Heatmaps" class="showcase-img">
+                                    <img src="../screenshots/incident-details-current.png"
+                                        alt="Verified Hotspot Incident Details" class="showcase-img" loading="lazy">
                                 </div>
                             </div>
                         </div>
                         <div class="showcase-content">
-                            <h3 class="text-2xl font-bold mb-4" data-i18n-key="showcase2Title">National Risk Assessment</h3>
-                            <p class="text-slate-600 dark:text-slate-300" data-i18n-key="showcase2Text">Visualize safety statistics across all 1,162 police precincts nationwide. Plan your inter-provincial road trips and holidays with unparalleled confidence.</p>
+                            <h3 class="text-2xl font-extrabold mb-3" data-i18n-key="showcase1Title">Verified Incident
+                                &amp; Hotspot Details</h3>
+                            <p class="text-slate-600" data-i18n-key="showcase1Text">Tap any hotspot marker on the map to
+                                see exact distance from your location, dashcam or eyewitness video clips, full incident
+                                descriptions, and linked news articles.</p>
                         </div>
                     </div>
 
-                    <!-- Feature 3: Hyper-Local Zones -->
+                    <!-- National Risk Assessment -->
                     <div class="showcase-item scroll-animate">
                         <div class="showcase-device">
                             <div class="route-planner-device showcase-device-override">
                                 <div class="device-notch"></div>
                                 <div class="device-screen">
-                                    <img src="../screenshots/IMG_2375.PNG" alt="Hyper-Local Zones" class="showcase-img">
+                                    <img src="../screenshots/IMG_2384.PNG" alt="National Heatmaps" class="showcase-img"
+                                        loading="lazy">
                                 </div>
                             </div>
                         </div>
                         <div class="showcase-content">
-                            <h3 class="text-2xl font-bold mb-4" data-i18n-key="showcase3Title">Hyper-Local Safety Zones</h3>
-                            <p class="text-slate-600 dark:text-slate-300" data-i18n-key="showcase3Text">Identify exact danger zones with color-coded severity maps and pinpointed specific markers for hijackings and smash-and-grabs in your immediate area.</p>
+                            <h3 class="text-2xl font-extrabold mb-3" data-i18n-key="showcase2Title">Precinct Crime
+                                Breakdown</h3>
+                            <p class="text-slate-600" data-i18n-key="showcase2Text">Tap any of the 1,162 police
+                                precincts to inspect official crime statistics, total reported incidents, and category
+                                breakdowns before you travel.</p>
                         </div>
                     </div>
 
-                    <!-- Feature 4: Curated Safe Tourism -->
+                    <!-- News & Safety Advisories -->
                     <div class="showcase-item reverse scroll-animate">
                         <div class="showcase-device">
                             <div class="route-planner-device showcase-device-override">
                                 <div class="device-notch"></div>
                                 <div class="device-screen">
-                                    <img src="../screenshots/IMG_2385.PNG" alt="Destination Safety Insights" class="showcase-img">
+                                    <img src="../screenshots/news-advisories-current.png"
+                                        alt="TravelHawk News and Safety Advisories" class="showcase-img" loading="lazy">
                                 </div>
                             </div>
                         </div>
                         <div class="showcase-content">
-                            <h3 class="text-2xl font-bold mb-4" data-i18n-key="showcase4Title">Destination Safety Insights</h3>
-                            <p class="text-slate-600 dark:text-slate-300" data-i18n-key="showcase4Text">Explore popular South African attractions like the Franschhoek Wine Tram. Review safety information powered by our real-time heatmaps to make informed decisions before you visit.</p>
+                            <h3 class="text-2xl font-extrabold mb-3" data-i18n-key="routingScreenshot3Title">Real-Time
+                                News &amp; Safety Advisories</h3>
+                            <p class="text-slate-600" data-i18n-key="routingScreenshot3Text">Stay ahead of emerging
+                                threats with localized crime bulletins, practical safety advice for drivers and
+                                pedestrians, and direct links to verified reports.</p>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Features Section -->
-
-
-        <!-- As Recommended By Section -->
-        <section id="recommended" class="py-32">
+        <!-- Recommended & Recognized By -->
+        <section id="recommended" class="duo-section">
             <div class="container text-center">
-                <!-- Recommended By -->
-                <h2 class="section-title scroll-animate animated-title" data-i18n-key="recommendedTitle">As Recommended By</h2>
-                <div class="mt-6 flex flex-wrap justify-center items-center" style="gap: 3rem;">
-                    <a href="https://www.auswaertiges-amt.de/de/reiseundsicherheit/suedafrikasicherheit-208400#content_3" target="_blank" rel="noopener noreferrer" class="scroll-animate recommended-box flex flex-col items-center" style="gap: 0.5rem;">
-                        <img src="../german_logo.svg" alt="German Federal Foreign Office Logo" class="h-24 dark:invert">
-                        <p class="text-slate-400 font-semibold" data-i18n-key="recommendedBy">German Federal Foreign Office</p>
+                <h2 class="section-title scroll-animate" data-i18n-key="recommendedTitle">As Recommended By</h2>
+                <div class="mt-8 flex flex-wrap justify-center items-center gap-8">
+                    <a href="https://www.auswaertiges-amt.de/de/reiseundsicherheit/suedafrikasicherheit-208400#content_3"
+                        target="_blank" rel="noopener noreferrer"
+                        class="scroll-animate recommended-box flex flex-col items-center gap-2">
+                        <img src="../german_logo.svg" alt="German Federal Foreign Office Logo" class="h-24 dark:invert"
+                            loading="lazy">
+                        <p class="text-slate-500 font-bold" data-i18n-key="recommendedBy">German Federal Foreign Office
+                        </p>
                     </a>
                 </div>
 
-                <!-- Separator -->
-                <hr style="border: none; border-top: 1px solid rgba(128, 128, 128, 0.2); width: 40%; margin: 80px auto;">
-
-                <!-- Recognized By -->
-                <h2 class="section-title scroll-animate animated-title" data-i18n-key="recognizedTitle">Recognized By</h2>
-                <div class="mt-6 flex flex-wrap justify-center items-center" style="gap: 4rem;">
-                    <div class="scroll-animate recommended-box" style="display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; width: 250px; max-width: 100%; gap: 0.5rem;">
-                        <img src="../2.png" alt="Change The World (CTW) Logo" style="width: 100%; height: auto; max-width: 180px;">
-                        <p class="text-slate-400 font-semibold mt-2">Change The World (CTW)</p>
+                <h2 class="section-title scroll-animate mt-16" data-i18n-key="recognizedTitle">Recognized By</h2>
+                <div class="mt-8 flex flex-wrap justify-center items-stretch gap-8">
+                    <div class="scroll-animate recommended-box flex flex-col items-center justify-between"
+                        style="width: 270px; min-height: 215px;">
+                        <div class="flex items-center justify-center w-full" style="height: 115px;">
+                            <img src="../2.png" alt="Change The World (CTW) Logo"
+                                style="max-height: 110px; max-width: 170px; width: auto; object-fit: contain;"
+                                loading="lazy">
+                        </div>
+                        <p class="text-slate-500 font-bold mt-2">Change The World (CTW)</p>
                     </div>
-                    <div class="scroll-animate recommended-box" style="display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; width: 250px; max-width: 100%; gap: 0.5rem;">
-                        <img src="../1.png" alt="Google Digital Growth Initiative Logo" style="width: 100%; height: auto; max-width: 220px;">
-                        <p class="text-slate-400 font-semibold mt-2">Google Digital Growth Initiative</p>
+                    <div class="scroll-animate recommended-box flex flex-col items-center justify-between"
+                        style="width: 270px; min-height: 215px;">
+                        <div class="flex items-center justify-center w-full" style="height: 115px;">
+                            <img src="../1.png" alt="Google Digital Growth Initiative Logo"
+                                style="max-height: 110px; max-width: 210px; width: auto; object-fit: contain;"
+                                loading="lazy">
+                        </div>
+                        <p class="text-slate-500 font-bold mt-2">Google Digital Growth Initiative</p>
                     </div>
                 </div>
             </div>
         </section>
 
         <!-- Testimonials Section -->
-        <section id="testimonials" class="py-32 bg-white dark:bg-slate-900 border-t border-b">
+        <section id="testimonials" class="duo-section alt-bg">
             <div class="container">
-                <h2 class="section-title scroll-animate animated-title" data-i18n-key="testimonialsTitle">Trusted by Travellers</h2>
-                <p class="section-subtitle scroll-animate" data-i18n-key="testimonialsSubtitle">Here's what our users are saying about peace of mind on their journeys.</p>
+                <h2 class="section-title scroll-animate" data-i18n-key="testimonialsTitle">Trusted by Travellers</h2>
+                <p class="section-subtitle scroll-animate" data-i18n-key="testimonialsSubtitle">Here's what our users
+                    are saying about peace of mind on their journeys.</p>
                 <div class="mt-12 grid md:grid-cols-3 gap-8">
-                    <div class="interactive-card scroll-animate">
+                    <div class="duo-card scroll-animate">
                         <div class="flex items-center mb-4">
-                            <img src="../jenna.png" alt="User Avatar" class="w-12 h-12 rounded-full mr-4 object-cover">
+                            <img src="../jenna.png" alt="Jenna S. Avatar"
+                                class="w-12 h-12 rounded-full mr-4 object-cover" loading="lazy">
                             <div>
-                                <p class="font-bold text-slate-800 dark:text-white" data-i18n-key="testimonial1Name">Jenna S.</p>
+                                <p class="font-extrabold" style="color: var(--text-dark);"
+                                    data-i18n-key="testimonial1Name">Jenna S.</p>
                                 <p class="text-sm text-slate-400" data-i18n-key="testimonial1Role">Cape Town Visitor</p>
                             </div>
                         </div>
-                        <p class="text-slate-400" data-i18n-key="testimonial1Text">"As a solo traveler, TravelHawk was a game-changer. I felt so much more aware of my surroundings and could plan my days with confidence. A must-have app!"</p>
+                        <p class="text-slate-500" data-i18n-key="testimonial1Text">"As a solo traveler, TravelHawk was a
+                            game-changer. I felt so much more aware of my surroundings and could plan my days with
+                            confidence. A must-have app!"</p>
                     </div>
-                    <div class="interactive-card scroll-animate">
+                    <div class="duo-card scroll-animate">
                         <div class="flex items-center mb-4">
-                            <img src="../mark.png" alt="User Avatar" class="w-12 h-12 rounded-full mr-4 object-cover">
+                            <img src="../mark.png" alt="Mark K. Avatar" class="w-12 h-12 rounded-full mr-4 object-cover"
+                                loading="lazy">
                             <div>
-                                <p class="font-bold text-slate-800 dark:text-white" data-i18n-key="testimonial2Name">Mark K.</p>
-                                <p class="text-sm text-slate-400" data-i18n-key="testimonial2Role">Business Traveller</p>
+                                <p class="font-extrabold" style="color: var(--text-dark);"
+                                    data-i18n-key="testimonial2Name">Mark K.</p>
+                                <p class="text-sm text-slate-400" data-i18n-key="testimonial2Role">Business Traveller
+                                </p>
                             </div>
                         </div>
-                        <p class="text-slate-400" data-i18n-key="testimonial2Text">"I travel to Johannesburg often for work. This app helps me understand the security landscape of different neighborhoods, which is incredibly valuable."</p>
+                        <p class="text-slate-500" data-i18n-key="testimonial2Text">"I travel to Johannesburg often for
+                            work. This app helps me understand the security landscape of different neighborhoods, which
+                            is incredibly valuable."</p>
                     </div>
-                    <div class="interactive-card scroll-animate">
+                    <div class="duo-card scroll-animate">
                         <div class="flex items-center mb-4">
-                            <img src="../Kwanele.jpeg" alt="User Avatar" class="w-12 h-12 rounded-full mr-4 object-cover">
+                            <img src="../Kwanele.jpeg" alt="Kwanele M. Avatar"
+                                class="w-12 h-12 rounded-full mr-4 object-cover" loading="lazy">
                             <div>
-                                <p class="font-bold text-slate-800 dark:text-white" data-i18n-key="testimonial3Name">Kwanele M.</p>
+                                <p class="font-extrabold" style="color: var(--text-dark);"
+                                    data-i18n-key="testimonial3Name">Kwanele M.</p>
                                 <p class="text-sm text-slate-400" data-i18n-key="testimonial3Role">Local Explorer</p>
                             </div>
                         </div>
-                        <p class="text-slate-400" data-i18n-key="testimonial3Text">"Even as a local, I've discovered so much about my own city. The incident reports are fantastic for knowing what's happening around me."</p>
+                        <p class="text-slate-500" data-i18n-key="testimonial3Text">"Even as a local, I've discovered so
+                            much about my own city. The incident reports are fantastic for knowing what's happening
+                            around me."</p>
                     </div>
                 </div>
             </div>
         </section>
 
         <!-- About Us Section -->
-        <section id="about" class="py-32">
+        <section id="about" class="duo-section">
             <div class="container text-center">
-                <h2 class="section-title scroll-animate animated-title" data-i18n-key="missionTitle">Our Mission</h2>
+                <h2 class="section-title scroll-animate" data-i18n-key="missionTitle">Our Mission</h2>
                 <p class="section-subtitle scroll-animate" data-i18n-key="missionText">We believe that everyone has the right to feel safe and informed while exploring the beauty of South Africa. TravelHawk was born from a desire to empower travellers and residents with transparent, accessible, and real-time safety information. We're dedicated to building a community that looks out for one another, one alert at a time.</p>
             </div>
         </section>
 
         <!-- Final CTA Section -->
-        <section id="download" class="py-32" style="background-color: var(--color-primary);">
+        <section id="download" class="py-24" style="background-color: var(--color-primary);">
             <div class="container text-center text-white">
-                <h2 class="text-3xl md:text-4xl font-bold animated-title" data-i18n-key="ctaTitle">Ready to Explore with Confidence?</h2>
-                <p class="mt-4 text-lg md:text-xl max-w-3xl mx-auto text-slate-200" data-i18n-key="ctaSubtitle">Download TravelHawk today and join a community committed to safer travel.</p>
-                <div class="mt-8 flex justify-center items-center space-x-4">
-                    <a href="https://apps.apple.com/za/app/crimehawk/id6584519575" target="_blank" rel="noopener noreferrer" class="magnetic-button">
-                        <span class="magnetic-content">
-                            <img src="../app-store-badge.svg" alt="Download on the App Store" class="store-badge">
-                        </span>
+                <h2 class="text-3xl md:text-4xl font-extrabold text-white" data-i18n-key="ctaTitle">Ready to Explore
+                    with Confidence?</h2>
+                <p class="mt-4 text-lg max-w-3xl mx-auto text-slate-200" data-i18n-key="ctaSubtitle">Download TravelHawk
+                    today and join a community committed to safer travel.</p>
+                <div class="mt-8 flex flex-wrap justify-center items-center gap-4">
+                    <a href="https://apps.apple.com/za/app/crimehawk/id6584519575" target="_blank"
+                        rel="noopener noreferrer">
+                        <img src="../app-store-badge.svg" alt="Download on the App Store" class="store-badge">
                     </a>
-                    <a href="https://play.google.com/store/apps/details?id=com.skeeptechnologies.crimehawk" target="_blank" rel="noopener noreferrer" class="magnetic-button">
-                        <span class="magnetic-content">
-                            <img src="../google-play-badge-new.svg" alt="Get it on Google Play" class="store-badge">
-                        </span>
+                    <a href="https://play.google.com/store/apps/details?id=com.skeeptechnologies.crimehawk"
+                        target="_blank" rel="noopener noreferrer">
+                        <img src="../google-play-badge-new.svg" alt="Get it on Google Play" class="store-badge">
                     </a>
                 </div>
             </div>
@@ -591,42 +984,30 @@
             <div class="flex justify-center flex-wrap gap-6 mb-6">
                 <a href="../contact/" data-i18n-key="footerContact">Contact Us</a>
                 <a href="../privacy-policy/" data-i18n-key="footerPrivacy">Privacy Policy</a>
-                <a href="../terms-conditions/" data-i18n-key="footerTerms">Terms & Conditions</a>
+                <a href="../terms-conditions/" data-i18n-key="footerTerms">Terms &amp; Conditions</a>
                 <a href="../sources/" data-i18n-key="footerSources">Data Sources</a>
             </div>
             <p class="text-sm" data-i18n-key="footerProductOf">A product of Skeep Technologies (Pty) Ltd.</p>
-            <p class="text-sm mt-2" data-i18n-key="footerCopyright">&copy; 2025 TravelHawk. All rights reserved.</p>
+            <p class="text-sm mt-2" data-i18n-key="footerCopyright">&copy; 2026 TravelHawk. All rights reserved.</p>
         </div>
     </footer>
-
-    <!-- Video Modal -->
-    <div id="video-modal" class="fixed inset-0 z-[60] hidden opacity-0">
-        <!-- Backdrop -->
-        <div id="modal-backdrop"></div>
-
-        <!-- Modal Content -->
-        <div class="relative w-full h-full flex items-center justify-center p-4 md:p-8">
-            <div class="relative w-full max-w-5xl aspect-video bg-black rounded-2xl shadow-2xl overflow-hidden" id="modal-content">
-                <button id="close-modal" style="position: absolute; top: 1rem; right: 1rem; z-index: 10; background: rgba(0,0,0,0.5); border-radius: 50%; padding: 0.5rem; color: white;">
-                    <i data-lucide="x" class="w-6 h-6"></i>
-                </button>
-                <video id="promo-video" class="w-full h-full object-contain" controls>
-                    <source src="../TH.mp4" type="video/mp4">
-                    Your browser does not support the video tag.
-                </video>
-            </div>
-        </div>
-    </div>
 
     <!-- Scripts Block -->
     <script>
         window.addEventListener('DOMContentLoaded', () => {
-            lucide.createIcons();
+            if (window.lucide) lucide.createIcons();
 
-            // --- THEME TOGGLE LOGIC ---
+            // Feature-detect native popover support and load polyfill only if missing
+            if (!Object.hasOwn(HTMLElement.prototype, 'popover')) {
+                const s = document.createElement('script');
+                s.type = 'module';
+                s.src = 'https://unpkg.com/@oddbird/popover-polyfill@latest/dist/popover.min.js';
+                document.head.appendChild(s);
+            }
+
+            // --- THEME TOGGLE ---
             const themeToggleBtn = document.getElementById('theme-toggle');
             const htmlEl = document.documentElement;
-
             themeToggleBtn.addEventListener('click', () => {
                 if (htmlEl.classList.contains('dark')) {
                     htmlEl.classList.remove('dark');
@@ -637,324 +1018,477 @@
                 }
             });
 
-            // --- CANVAS CURSOR LOGIC ---
-            const isTouchDevice = window.matchMedia("(pointer: coarse)").matches;
-            const canvas = document.getElementById('cursor-canvas');
-
-            if (isTouchDevice) {
-                canvas.style.display = 'none';
-                document.body.style.cursor = 'auto';
-            } else {
-                document.body.classList.add('cursor-none');
-                const ctx = canvas.getContext('2d');
-
-                let mouse = { x: window.innerWidth / 2, y: window.innerHeight / 2 };
-                let trail = { x: window.innerWidth / 2, y: window.innerHeight / 2 };
-
-                let isHovering = false;
-                let currentRadius = 4;
-                let targetRadius = 4;
-                let rotation = 0;
-
-                function resizeCanvas() {
-                    canvas.width = window.innerWidth;
-                    canvas.height = window.innerHeight;
-                }
-                resizeCanvas();
-                window.addEventListener('resize', resizeCanvas);
-
-                window.addEventListener('mousemove', e => {
-                    mouse.x = e.clientX;
-                    mouse.y = e.clientY;
-                });
-
-                function updateInteractiveHover() {
-                    const interactiveElements = document.querySelectorAll('a, button, select, .interactive-card, .voice-item');
-                    interactiveElements.forEach(el => {
-                        el.addEventListener('mouseenter', () => isHovering = true);
-                        el.addEventListener('mouseleave', () => isHovering = false);
-                    });
-                }
-                updateInteractiveHover();
-
-                function animate() {
-                    const dx = mouse.x - trail.x;
-                    const dy = mouse.y - trail.y;
-
-                    trail.x += dx * 0.5;
-                    trail.y += dy * 0.5;
-
-                    targetRadius = isHovering ? 20 : 4;
-                    currentRadius += (targetRadius - currentRadius) * 0.3;
-
-                    ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-                    const distance = Math.sqrt(dx * dx + dy * dy);
-                    const stretch = Math.min(distance / 150, 1);
-                    rotation = Math.atan2(dy, dx);
-
-                    ctx.save();
-                    ctx.translate(trail.x, trail.y);
-                    ctx.rotate(rotation);
-
-                    ctx.beginPath();
-                    ctx.ellipse(0, 0, currentRadius + stretch * 12, currentRadius - stretch * 3, 0, 0, 2 * Math.PI);
-
-                    if (isHovering) {
-                        ctx.strokeStyle = '#06b6d4'; // cyan-500
-                        ctx.lineWidth = 2;
-                        ctx.stroke();
-                    } else {
-                        ctx.fillStyle = '#06b6d4'; // cyan-500
-                        ctx.fill();
-                    }
-
-                    ctx.restore();
-
-                    requestAnimationFrame(animate);
-                }
-                animate();
-            }
-
-            // --- MOBILE MENU ---
-            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-            const mobileMenu = document.getElementById('mobile-menu');
-            mobileMenuBtn.addEventListener('click', () => {
-                mobileMenu.classList.toggle('active');
-            });
-
-            // --- SMOOTH SCROLL ---
-            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-                anchor.addEventListener('click', function (e) {
-                    const href = this.getAttribute('href');
-                    if (href.length > 1 && document.querySelector(href)) {
-                        e.preventDefault();
-                        if (mobileMenu.classList.contains('active')) {
-                            mobileMenu.classList.remove('active');
-                        }
-                        document.querySelector(href).scrollIntoView({
-                            behavior: 'smooth'
-                        });
-                    }
-                });
-            });
-
-            // --- DYNAMIC HEADER ---
+            // --- HEADER SCROLL SHADOW ---
             const header = document.getElementById('site-header');
             window.addEventListener('scroll', () => {
-                if (window.scrollY > 50) {
-                    header.classList.add('scrolled');
-                } else {
-                    header.classList.remove('scrolled');
-                }
-            });
+                header.classList.toggle('scrolled', window.scrollY > 40);
+            }, { passive: true });
 
-            // --- SCROLL ANIMATIONS (IntersectionObserver) ---
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.style.opacity = '1';
-                        entry.target.style.transform = 'translateY(0)';
-                        observer.unobserve(entry.target);
+            // --- CLOSE POPOVER MOBILE MENU ON LINK CLICK ---
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    if (typeof mobileMenu.hidePopover === 'function') {
+                        try { mobileMenu.hidePopover(); } catch (_) { }
                     }
                 });
-            }, { threshold: 0.15 });
+            });
 
-            document.querySelectorAll('.scroll-animate').forEach(el => observer.observe(el));
+            // --- SCROLL REVEAL FALLBACK (for browsers without CSS animation-timeline: view()) ---
+            if (!CSS.supports('(animation-timeline: view()) and (animation-range: entry)') &&
+                window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.style.opacity = '1';
+                            entry.target.style.transform = 'translateY(0)';
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.12 });
 
-            // --- MAGNETIC BUTTONS ---
-            document.querySelectorAll('.magnetic-button').forEach(button => {
-                const content = button.querySelector('.magnetic-content');
-                button.addEventListener('mousemove', function (e) {
-                    const { offsetX, offsetY, target } = e;
-                    const { clientWidth, clientHeight } = target;
-                    const x = (offsetX / clientWidth - 0.5) * 30;
-                    const y = (offsetY / clientHeight - 0.5) * 30;
-                    if (content) content.style.transform = `translate(${x}px, ${y}px)`;
+                document.querySelectorAll('.scroll-animate').forEach(el => {
+                    el.style.opacity = '0';
+                    el.style.transform = 'translateY(18px)';
+                    el.style.transition = 'opacity 0.55s ease-out, transform 0.55s ease-out';
+                    observer.observe(el);
                 });
-                button.addEventListener('mouseleave', function (e) {
-                    if (content) content.style.transform = 'translate(0, 0)';
+            }
+
+            // --- HAWK MODE TABS ---
+            const modeTabBtns = document.querySelectorAll('[data-mode-tab]');
+            const modePanels = {
+                navigation: document.getElementById('panel-navigation'),
+                patrol: document.getElementById('panel-patrol'),
+                sentinel: document.getElementById('panel-sentinel')
+            };
+
+            modeTabBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const target = btn.getAttribute('data-mode-tab');
+                    modeTabBtns.forEach(b => {
+                        b.classList.remove('active');
+                        b.setAttribute('aria-selected', 'false');
+                    });
+                    btn.classList.add('active');
+                    btn.setAttribute('aria-selected', 'true');
+
+                    Object.entries(modePanels).forEach(([key, panel]) => {
+                        panel.classList.toggle('hidden', key !== target);
+                    });
                 });
             });
 
-            // --- INTERACTIVE SAFETY PLANNER LOGIC ---
-            const btnStandard = document.getElementById('btn-standard-route');
-            const btnSafe = document.getElementById('btn-safe-route');
-            const dangerRoute = document.getElementById('danger-route');
-            const safeRoute = document.getElementById('safe-route');
-            const scoreVal = document.getElementById('demo-score-val');
-            const devScoreFill = document.getElementById('device-score-fill');
-            const demoScoreFill = document.getElementById('demo-score-fill');
-            const demoTitle = document.getElementById('demo-details-title');
-            const demoSubtitle = document.getElementById('demo-details-subtitle');
-            const demoDetailsList = document.getElementById('demo-details-list');
-
-            const translationsMock = {
-                en: {
-                    standardTitle: "Standard Routing Index",
-                    standardDesc: "Standard algorithm prioritizes pure distance, driving directly through active crime zones.",
-                    safeTitle: "TravelHawk Safe Routing",
-                    safeDesc: "Active safety logic dynamically maps a detour to avoid spiking zones and robberies.",
-                    hotspotWarning: "🚨 ALERT: Entering Mitchells Plain (High Robbery Hazard)",
-                    spikeWarning: "🚨 ALERT: Approaching N2 vehicle spiking zone",
-                    safeStatus: "✅ Safety Optimized Route",
-                    standardList: [
-                        "🚫 Crosses 2 high-risk precincts",
-                        "🚫 Spiking zone threshold crossed",
-                        "🚫 Risk assessment: CRITICAL"
-                    ],
-                    safeList: [
-                        "🛡️ 0 Spiking zones crossed",
-                        "🛡️ Diverts through low-crime suburbs",
-                        "🛡️ Risk assessment: SECURED"
-                    ]
+            // --- APP-ACCURATE INTERACTIVE SAFETY PLANNER LOGIC ---
+            const tripPresets = {
+                muizenberg: {
+                    label: 'Muizenberg',
+                    fromTo: 'My Location -> Muizenberg Water Slides',
+                    geometry: {
+                        start: 'translate(95,65)',
+                        end: 'translate(185,265)',
+                        precinct: '150,90 265,95 255,235 160,235',
+                        h1: 'translate(215,145)',
+                        h2: 'translate(205,205)',
+                        safePath: 'M 95,65 L 85,150 L 90,245 L 185,265',
+                        modPath: 'M 95,65 L 170,110 L 170,225 L 185,265',
+                        dangerPath: 'M 95,65 L 215,65 L 215,215 L 185,265',
+                        pillSafe: 'translate(52, 162)',
+                        pillMod: 'translate(142, 138)',
+                        pillDanger: 'translate(198, 95)'
+                    },
+                    routes: {
+                        safe: {
+                            road: 'M3, Main Road',
+                            dist: '11.4 km',
+                            driveMin: 18,
+                            score: '1.4/10',
+                            scoreClass: 'safe',
+                            barPct: '92%',
+                            barColor: 'var(--color-success)',
+                            desc: 'Safest path via M3, Main Road avoids Steenberg and active parking ambush hotspots.',
+                            precinct: 'DIEPRIVIER',
+                            precinctTag: 'Low Risk',
+                            precinctTagColor: '#15803d',
+                            precinctDetail: 'Avoids Steenberg high-risk corridor and active parking ambush markers.',
+                            bullets: [
+                                { icon: 'shield-check', color: 'var(--color-success)', text: '0 hijacking or parking ambush hotspots' },
+                                { icon: 'check-circle-2', color: 'var(--color-success)', text: 'Routes through low-risk Green Zone precincts' }
+                            ],
+                            warnings: ['No high-risk warnings along this route.'],
+                            toast: 'Safe Corridor Clear (Dieprivier)',
+                            toastSafe: true
+                        },
+                        moderate: {
+                            road: 'Ladies Mile Road, Prince George Dr',
+                            dist: '12.2 km',
+                            driveMin: 22,
+                            score: '5.8/10',
+                            scoreClass: 'unsafe',
+                            barPct: '56%',
+                            barColor: 'var(--color-warning)',
+                            desc: 'Passes moderate-risk intersections and borders Steenberg precinct.',
+                            precinct: 'STEENBERG BORDER',
+                            precinctTag: 'Moderate Risk',
+                            precinctTagColor: '#b45309',
+                            precinctDetail: 'Approaches moderate-risk junctions near Prince George Drive.',
+                            bullets: [
+                                { icon: 'alert-circle', color: 'var(--color-warning)', text: 'Passes moderate risk areas' },
+                                { icon: 'volume-2', color: 'var(--color-warning)', text: 'Spoken caution alert near Steenberg' }
+                            ],
+                            warnings: ['PASSES MODERATE RISK AREAS', 'Borders STEENBERG precinct'],
+                            toast: 'Caution: Moderate Risk Precinct Ahead',
+                            toastSafe: false
+                        },
+                        danger: {
+                            road: 'De Waal Road, Prince George Drive',
+                            dist: '12.6 km',
+                            driveMin: 23,
+                            score: '10.0/10',
+                            scoreClass: 'unsafe',
+                            barPct: '18%',
+                            barColor: 'var(--color-danger)',
+                            desc: 'Crosses Steenberg high-risk precinct with active hijacking and parking ambush markers.',
+                            precinct: 'STEENBERG',
+                            precinctTag: '2620 Total Crimes',
+                            precinctTagColor: '#dc2626',
+                            precinctDetail: 'Robbery: 23 · Carjacking: 3 · Vehicle Theft: 25 · Common Robbery: 12',
+                            bullets: [
+                                { icon: 'x-circle', color: 'var(--color-danger)', text: 'Passes Hijacking Hotspot' },
+                                { icon: 'x-circle', color: 'var(--color-danger)', text: 'Passes Parking Ambush Zone' }
+                            ],
+                            warnings: ['PASSES HIJACKING HOTSPOT', 'PASSES PARKING AMBUSH'],
+                            toast: 'Parking Ambush Zone Nearby',
+                            toastSafe: false
+                        }
+                    }
+                },
+                airport: {
+                    label: 'Airport',
+                    fromTo: 'Cape Town CBD -> Cape Town International',
+                    geometry: {
+                        start: 'translate(45,115)',
+                        end: 'translate(255,180)',
+                        precinct: '110,145 225,145 220,245 110,245',
+                        h1: 'translate(145,185)',
+                        h2: 'translate(195,195)',
+                        safePath: 'M 45,115 L 70,55 L 200,55 L 255,180',
+                        modPath: 'M 45,115 L 145,95 L 225,110 L 255,180',
+                        dangerPath: 'M 45,115 L 135,185 L 205,195 L 255,180',
+                        pillSafe: 'translate(105, 42)',
+                        pillMod: 'translate(140, 88)',
+                        pillDanger: 'translate(135, 198)'
+                    },
+                    routes: {
+                        safe: {
+                            road: 'M3 -> M5 -> N2 Settlers Way',
+                            dist: '19.8 km',
+                            driveMin: 21,
+                            score: '1.8/10',
+                            scoreClass: 'safe',
+                            barPct: '90%',
+                            barColor: 'var(--color-success)',
+                            desc: 'Patrolled corridor avoiding known N2 vehicle spiking and smash-and-grab pinch points.',
+                            precinct: 'PINELANDS',
+                            precinctTag: 'Low Risk',
+                            precinctTagColor: '#15803d',
+                            precinctDetail: 'Bypasses high-risk N2 ramp ambushes and Mitchells Plain turnoffs.',
+                            bullets: [
+                                { icon: 'shield-check', color: 'var(--color-success)', text: '0 spiking zones crossed' },
+                                { icon: 'check-circle-2', color: 'var(--color-success)', text: 'Risk assessment: SECURED' }
+                            ],
+                            warnings: ['No high-risk warnings along this route.'],
+                            toast: 'Safe Corridor Clear (Pinelands)',
+                            toastSafe: true
+                        },
+                        moderate: {
+                            road: 'N1 -> R300 Airport Approach',
+                            dist: '21.5 km',
+                            driveMin: 24,
+                            score: '5.4/10',
+                            scoreClass: 'unsafe',
+                            barPct: '58%',
+                            barColor: 'var(--color-warning)',
+                            desc: 'Slightly longer bypass with moderate evening traffic risk near R300 interchanges.',
+                            precinct: 'BELLVILLE SOUTH',
+                            precinctTag: 'Moderate Risk',
+                            precinctTagColor: '#b45309',
+                            precinctDetail: 'Elevated smash-and-grab caution at R300 traffic lights.',
+                            bullets: [
+                                { icon: 'alert-circle', color: 'var(--color-warning)', text: 'Moderate intersection caution' },
+                                { icon: 'volume-2', color: 'var(--color-warning)', text: 'Voice alert on R300 off-ramp' }
+                            ],
+                            warnings: ['PASSES MODERATE RISK INTERCHANGE'],
+                            toast: 'Caution: R300 Off-Ramp Ahead',
+                            toastSafe: false
+                        },
+                        danger: {
+                            road: 'N2 Direct via Nyanga / Borcherds',
+                            dist: '18.2 km',
+                            driveMin: 19,
+                            score: '9.6/10',
+                            scoreClass: 'unsafe',
+                            barPct: '20%',
+                            barColor: 'var(--color-danger)',
+                            desc: 'Direct N2 path passes active vehicle spiking and robbery hotspots.',
+                            precinct: 'NYANGA',
+                            precinctTag: 'Critical Risk',
+                            precinctTagColor: '#dc2626',
+                            precinctDetail: 'High-frequency vehicle spiking and armed robbery corridor.',
+                            bullets: [
+                                { icon: 'x-circle', color: 'var(--color-danger)', text: 'Approaching N2 vehicle spiking zone' },
+                                { icon: 'x-circle', color: 'var(--color-danger)', text: 'Crosses high-risk precinct' }
+                            ],
+                            warnings: ['PASSES VEHICLE SPIKING ZONE', 'HIGH ROBBERY CORRIDOR'],
+                            toast: 'ALERT: N2 Spiking Zone Nearby',
+                            toastSafe: false
+                        }
+                    }
                 }
             };
 
-            function triggerRouteAnimation(mode) {
-                // Remove active classes
-                dangerRoute.classList.remove('active');
-                safeRoute.classList.remove('active');
-                
-                // Reset meter widths
-                devScoreFill.style.width = '0%';
-                demoScoreFill.style.width = '0%';
+            const modeMultipliers = { drive: 1, ride: 1.35, walk: 3.2 };
+            let currentTrip = 'muizenberg';
+            let currentTrans = {};
+            function demoT(key, fallback) { return (currentTrans && currentTrans[key]) ? currentTrans[key] : fallback; }
+            let currentTravelMode = 'drive';
+            let currentRouteKey = 'safe';
+            let simAnimFrame = null;
 
-                if (mode === 'standard') {
-                    btnStandard.style.backgroundColor = 'var(--color-danger)';
-                    btnStandard.style.boxShadow = '0 4px 14px 0 rgba(239, 68, 68, 0.4)';
-                    btnSafe.style.backgroundColor = 'var(--text-muted)';
-                    btnSafe.style.boxShadow = 'none';
+            const pathMap = {
+                safe: document.getElementById('sim-path-safe'),
+                moderate: document.getElementById('sim-path-moderate'),
+                danger: document.getElementById('sim-path-danger')
+            };
+            const driverDot = document.getElementById('sim-driver-dot');
+            const alertToast = document.getElementById('sim-alert-toast');
+            const riskOverlay = document.getElementById('sim-risk-overlay');
 
-                    // Trigger SVG animation
-                    setTimeout(() => {
-                        dangerRoute.classList.add('active');
-                    }, 50);
-
-                    // Trigger HUD details update
-                    scoreVal.textContent = "4.2/10";
-                    scoreVal.className = "score-value unsafe";
-                    devScoreFill.style.backgroundColor = "var(--color-danger)";
-                    devScoreFill.style.width = '42%';
-                    demoScoreFill.style.backgroundColor = "var(--color-danger)";
-                    demoScoreFill.style.width = '42%';
-
-                    // Details text list is now only shown on the left panel
-
-                    demoTitle.textContent = translationsMock.en.standardTitle;
-                    demoTitle.className = "text-lg font-bold mb-2 text-red-600";
-                    demoSubtitle.textContent = translationsMock.en.standardDesc;
-                    demoDetailsList.innerHTML = translationsMock.en.standardList.map(i => `<div class="route-details-item" style="font-size:0.9rem; margin-top:0.25rem;">${i}</div>`).join('') 
-                        + `<div class="route-warning-banner" style="margin-top:0.75rem;">${translationsMock.en.hotspotWarning}</div>`
-                        + `<div class="route-warning-banner">${translationsMock.en.spikeWarning}</div>`;
-
-                } else if (mode === 'safe') {
-                    btnSafe.style.backgroundColor = 'var(--color-success)';
-                    btnSafe.style.boxShadow = '0 4px 14px 0 rgba(16, 185, 129, 0.4)';
-                    btnStandard.style.backgroundColor = 'var(--text-muted)';
-                    btnStandard.style.boxShadow = 'none';
-
-                    // Trigger SVG animation
-                    setTimeout(() => {
-                        safeRoute.classList.add('active');
-                    }, 50);
-
-                    // Trigger HUD details update
-                    scoreVal.textContent = "9.8/10";
-                    scoreVal.className = "score-value safe";
-                    devScoreFill.style.backgroundColor = "var(--color-success)";
-                    devScoreFill.style.width = '98%';
-                    demoScoreFill.style.backgroundColor = "var(--color-success)";
-                    demoScoreFill.style.width = '98%';
-
-                    // Details text list is now only shown on the left panel
-
-                    demoTitle.textContent = translationsMock.en.safeTitle;
-                    demoTitle.className = "text-lg font-bold mb-2 text-red-500";
-                    demoSubtitle.textContent = translationsMock.en.safeDesc;
-                    demoDetailsList.innerHTML = translationsMock.en.safeList.map(i => `<div class="route-details-item" style="font-size:0.9rem; margin-top:0.25rem;">${i}</div>`).join('')
-                        + `<div class="route-details-item" style="font-size:0.9rem; margin-top:0.5rem; color:var(--color-success); font-weight:bold;">${translationsMock.en.safeStatus}</div>`;
-                }
+            function formatEta(baseMin) {
+                return `${Math.round(baseMin * modeMultipliers[currentTravelMode])} min`;
             }
 
-            btnStandard.addEventListener('click', () => triggerRouteAnimation('standard'));
-            btnSafe.addEventListener('click', () => triggerRouteAnimation('safe'));
+            function renderRoutePlanner() {
+                const trip = tripPresets[currentTrip];
+                const route = trip.routes[currentRouteKey];
+                const pfx = currentTrip === 'muizenberg' ? 'tripMuiz' : 'tripAir';
+                const trKey = (k, rKey, fallback) => demoT(`${pfx}${rKey === 'safe' ? 'Safe' : rKey === 'moderate' ? 'Mod' : 'Danger'}${k}`, fallback);
+                const trFromTo = demoT(`${pfx}FromTo`, trip.fromTo);
+                const trDesc = trKey('Desc', currentRouteKey, route.desc);
+                const trDetail = (rKey, fb) => trKey('Detail', rKey, fb);
+                const trTag = trKey('Tag', currentRouteKey, route.precinctTag);
+                const trBullets = route.bullets.map((b, i) => ({ ...b, text: trKey(`B${i + 1}`, currentRouteKey, b.text) }));
+                const trWarnings = route.warnings.map((w, i) => (currentRouteKey === 'safe' ? demoT('tripMuizSafeW1', w) : trKey(`W${i + 1}`, currentRouteKey, w)));
+                const trToast = trKey('Toast', currentRouteKey, route.toast);
 
-            // Auto-run safe calculation simulation initially
-            setTimeout(() => {
-                triggerRouteAnimation('safe');
-            }, 1000);
+                document.getElementById('sim-dest-label').textContent = trip.label;
+                document.getElementById('sim-from-to').textContent = trFromTo;
 
+                // Update SVG map geometry for selected trip preset
+                const g = trip.geometry;
+                document.getElementById('sim-start-pin').setAttribute('transform', g.start);
+                document.getElementById('sim-end-pin').setAttribute('transform', g.end);
+                document.getElementById('sim-precinct-poly').setAttribute('points', g.precinct);
+                document.getElementById('sim-hotspot-1').setAttribute('transform', g.h1);
+                document.getElementById('sim-hotspot-2').setAttribute('transform', g.h2);
+                pathMap.safe.setAttribute('d', g.safePath);
+                pathMap.moderate.setAttribute('d', g.modPath);
+                pathMap.danger.setAttribute('d', g.dangerPath);
+                document.getElementById('pill-wrap-safe').setAttribute('transform', g.pillSafe);
+                document.getElementById('pill-wrap-moderate').setAttribute('transform', g.pillMod);
+                document.getElementById('pill-wrap-danger').setAttribute('transform', g.pillDanger);
 
-            // Voice Alerts Demo logic
+                // Update map pill labels & highlight active path
+                document.getElementById('pill-safe-text').textContent = formatEta(trip.routes.safe.driveMin);
+                document.getElementById('pill-mod-text').textContent = formatEta(trip.routes.moderate.driveMin);
+                document.getElementById('pill-danger-text').textContent = formatEta(trip.routes.danger.driveMin);
+
+                Object.entries(pathMap).forEach(([k, el]) => {
+                    el.setAttribute('opacity', k === currentRouteKey ? '1' : '0.35');
+                    el.setAttribute('stroke-width', k === currentRouteKey ? '7' : '4.5');
+                });
+
+                // Update left route cards
+                document.getElementById('left-safe-title').textContent = `${formatEta(trip.routes.safe.driveMin)} · ${trip.routes.safe.road}`;
+                document.getElementById('left-safe-sub').textContent = `${demoT('demoRiskScoreLabel', 'Risk Score:')} ${trip.routes.safe.score} · ${trDetail('safe', trip.routes.safe.precinctDetail)}`;
+                document.getElementById('left-mod-title').textContent = `${formatEta(trip.routes.moderate.driveMin)} · ${trip.routes.moderate.road}`;
+                document.getElementById('left-mod-sub').textContent = `${demoT('demoRiskScoreLabel', 'Risk Score:')} ${trip.routes.moderate.score} · ${trDetail('moderate', trip.routes.moderate.precinctDetail)}`;
+                document.getElementById('left-danger-title').textContent = `${formatEta(trip.routes.danger.driveMin)} · ${trip.routes.danger.road}`;
+                document.getElementById('left-danger-sub').textContent = `${demoT('demoRiskScoreLabel', 'Risk Score:')} ${trip.routes.danger.score} · ${trKey('W1', 'danger', trip.routes.danger.warnings[0])}`;
+
+                document.querySelectorAll('#left-route-cards [data-select-route]').forEach(card => {
+                    const rk = card.getAttribute('data-select-route');
+                    const activeColor = rk === 'safe' ? 'var(--color-duo-green)' : rk === 'moderate' ? 'var(--color-duo-amber)' : 'var(--color-danger)';
+                    card.style.borderColor = rk === currentRouteKey ? activeColor : 'var(--border-color)';
+                });
+
+                // Update phone bottom card
+                const phoneCard = document.getElementById('phone-route-card');
+                phoneCard.className = `sim-route-card-mini ${currentRouteKey}`;
+                document.getElementById('phone-card-time').textContent = formatEta(route.driveMin);
+                document.getElementById('phone-card-meta').textContent = `${route.dist} · ${route.road}`;
+
+                // Update left details card
+                const scoreVal = document.getElementById('demo-score-val');
+                scoreVal.textContent = route.score;
+                scoreVal.className = `score-value ${route.scoreClass}`;
+                const demoScoreFill = document.getElementById('demo-score-fill');
+                demoScoreFill.style.width = route.barPct;
+                demoScoreFill.style.backgroundColor = route.barColor;
+
+                document.getElementById('demo-details-subtitle').textContent = trDesc;
+                document.getElementById('demo-details-list').innerHTML = trBullets.map(b =>
+                    `<div class="route-details-item"><i data-lucide="${b.icon}" class="w-4 h-4" style="color: ${b.color};" aria-hidden="true"></i><span>${b.text}</span></div>`
+                ).join('');
+
+                // Update Risk Overlay content
+                document.getElementById('overlay-road-title').textContent = route.road;
+                const overlayScore = document.getElementById('overlay-score-box');
+                overlayScore.textContent = `${demoT('demoRiskScoreLabel', 'Risk Score:')} ${route.score}`;
+                if (currentRouteKey === 'safe') {
+                    overlayScore.style.backgroundColor = 'rgba(34, 197, 94, 0.12)';
+                    overlayScore.style.color = '#15803d';
+                    overlayScore.style.borderColor = '#86efac';
+                } else if (currentRouteKey === 'moderate') {
+                    overlayScore.style.backgroundColor = 'rgba(245, 158, 11, 0.14)';
+                    overlayScore.style.color = '#b45309';
+                    overlayScore.style.borderColor = '#fcd34d';
+                } else {
+                    overlayScore.style.backgroundColor = 'rgba(239, 68, 68, 0.12)';
+                    overlayScore.style.color = '#dc2626';
+                    overlayScore.style.borderColor = '#fca5a5';
+                }
+                document.getElementById('overlay-warnings').innerHTML = trWarnings.map(w => {
+                    const iconName = currentRouteKey === 'safe' ? 'shield-check' : 'alert-triangle';
+                    const iconColor = currentRouteKey === 'safe' ? '#16a34a' : currentRouteKey === 'moderate' ? '#d97706' : '#dc2626';
+                    return `<div class="sim-warning-row"><i data-lucide="${iconName}" style="color: ${iconColor};" aria-hidden="true"></i><span>${w}</span></div>`;
+                }).join('');
+                document.getElementById('overlay-precinct-name').textContent = route.precinct;
+                const pt = document.getElementById('overlay-precinct-total');
+                pt.textContent = (currentRouteKey === 'safe' ? demoT('tripMuizSafeTag', trTag) : currentRouteKey === 'moderate' ? demoT('tripMuizModTag', trTag) : trTag);
+                pt.style.color = route.precinctTagColor;
+                document.getElementById('overlay-precinct-detail').textContent = trDetail(currentRouteKey, route.precinctDetail);
+
+                if (window.lucide) lucide.createIcons();
+            }
+
+            function startDriveSimulation() {
+                if (simAnimFrame) cancelAnimationFrame(simAnimFrame);
+                riskOverlay.classList.add('hidden');
+                const pathEl = pathMap[currentRouteKey];
+                const totalLen = pathEl.getTotalLength();
+                const route = tripPresets[currentTrip].routes[currentRouteKey];
+
+                alertToast.textContent = route.toast;
+                alertToast.className = `sim-alert-toast${route.toastSafe ? ' safe' : ''}`;
+                driverDot.setAttribute('opacity', '1');
+
+                const duration = 2600;
+                const startTime = performance.now();
+                function step(now) {
+                    const progress = Math.min((now - startTime) / duration, 1);
+                    const pt = pathEl.getPointAtLength(progress * totalLen);
+                    driverDot.setAttribute('cx', pt.x);
+                    driverDot.setAttribute('cy', pt.y);
+                    if (progress < 1) {
+                        simAnimFrame = requestAnimationFrame(step);
+                    } else {
+                        setTimeout(() => {
+                            driverDot.setAttribute('opacity', '0');
+                            alertToast.classList.add('hidden');
+                        }, 900);
+                    }
+                }
+                simAnimFrame = requestAnimationFrame(step);
+            }
+
+            document.querySelectorAll('[data-select-route]').forEach(el => {
+                el.addEventListener('click', () => {
+                    currentRouteKey = el.getAttribute('data-select-route');
+                    renderRoutePlanner();
+                });
+            });
+
+            document.querySelectorAll('[data-trip-preset]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    currentTrip = btn.getAttribute('data-trip-preset');
+                    document.querySelectorAll('[data-trip-preset]').forEach(b => {
+                        b.classList.toggle('active', b.getAttribute('data-trip-preset') === currentTrip);
+                    });
+                    renderRoutePlanner();
+                });
+            });
+
+            document.querySelectorAll('[data-travel-mode]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('[data-travel-mode]').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    currentTravelMode = btn.getAttribute('data-travel-mode');
+                    renderRoutePlanner();
+                });
+            });
+
+            document.getElementById('phone-info-btn').addEventListener('click', () => riskOverlay.classList.remove('hidden'));
+            document.getElementById('btn-inspect-risk').addEventListener('click', () => {
+                riskOverlay.classList.remove('hidden');
+                if (window.innerWidth < 960) {
+                    const demoPhone = document.querySelector('.route-demo-container > .route-planner-device');
+                    if (demoPhone) demoPhone.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+            });
+            document.getElementById('close-risk-overlay').addEventListener('click', () => riskOverlay.classList.add('hidden'));
+            document.getElementById('phone-go-btn').addEventListener('click', startDriveSimulation);
+
+            renderRoutePlanner();
+
+            // --- VOICE ALERTS DEMO ---
             const playButtons = document.querySelectorAll('.voice-play-btn');
             const visualizerWave = document.getElementById('visualizer-wave');
             let currentAudio = null;
+
+            function resetVoiceButtons() {
+                playButtons.forEach(b => {
+                    b.classList.remove('playing');
+                    b.innerHTML = '<i data-lucide="play" class="w-5 h-5" aria-hidden="true"></i>';
+                });
+                visualizerWave.classList.remove('playing');
+                if (window.lucide) lucide.createIcons();
+            }
 
             playButtons.forEach(btn => {
                 btn.addEventListener('click', () => {
                     const voiceKey = btn.getAttribute('data-voice-key');
                     const isPlaying = btn.classList.contains('playing');
 
-                    if (isPlaying) {
-                        // Stop current playback
-                        if (currentAudio) {
-                            currentAudio.pause();
-                            currentAudio.currentTime = 0;
-                        }
-                        btn.classList.remove('playing');
-                        btn.innerHTML = '<i data-lucide="play" class="w-5 h-5"></i>';
-                        lucide.createIcons();
-                        visualizerWave.classList.remove('playing');
-                        return;
-                    }
-
-                    // Reset all buttons
-                    playButtons.forEach(b => {
-                        b.classList.remove('playing');
-                        b.innerHTML = '<i data-lucide="play" class="w-5 h-5"></i>';
-                    });
-
-                    // Stop current speech
                     if (currentAudio) {
                         currentAudio.pause();
                         currentAudio.currentTime = 0;
                     }
-                    visualizerWave.classList.remove('playing');
 
-                    // Play audio file
+                    if (isPlaying) {
+                        resetVoiceButtons();
+                        return;
+                    }
+
+                    resetVoiceButtons();
+
                     const currentLang = document.documentElement.lang || 'en';
-                    currentAudio = new Audio(`../mp3/${currentLang}_${voiceKey}.mp3`);
-                    
+                    currentAudio = new Audio(`../mp3/${currentLang}_${voiceKey}.mp3?v=3`);
+
                     currentAudio.onplay = () => {
                         btn.classList.add('playing');
-                        btn.innerHTML = '<i data-lucide="square" class="w-5 h-5"></i>';
-                        lucide.createIcons();
+                        btn.innerHTML = '<i data-lucide="square" class="w-5 h-5" aria-hidden="true"></i>';
                         visualizerWave.classList.add('playing');
+                        if (window.lucide) lucide.createIcons();
                     };
 
-                    currentAudio.onended = () => {
-                        btn.classList.remove('playing');
-                        btn.innerHTML = '<i data-lucide="play" class="w-5 h-5"></i>';
-                        lucide.createIcons();
-                        visualizerWave.classList.remove('playing');
-                    };
-
-                    currentAudio.onerror = () => {
-                        console.error(`Audio file not found: ../mp3/${currentLang}_${voiceKey}.mp3`);
-                        btn.classList.remove('playing');
-                        btn.innerHTML = '<i data-lucide="play" class="w-5 h-5"></i>';
-                        lucide.createIcons();
-                        visualizerWave.classList.remove('playing');
-                    };
-
-                    // Speak alert
-                    currentAudio.play().catch(e => console.error("Playback failed:", e));
+                    currentAudio.onended = resetVoiceButtons;
+                    currentAudio.onerror = resetVoiceButtons;
+                    currentAudio.play().catch(resetVoiceButtons);
                 });
             });
 
-
-            // --- LOCALIZATION SCRIPT ---
+            // --- LOCALIZATION ---
             const translations = {
                 'ar': 'Arabic', 'zh': 'Chinese', 'nl': 'Dutch', 'en': 'English', 'fr': 'French',
                 'de': 'German', 'hi': 'Hindi', 'it': 'Italian', 'ja': 'Japanese', 'ko': 'Korean',
@@ -962,8 +1496,6 @@
             };
 
             const languageSelector = document.getElementById('language-selector');
-
-            // Populate language selector
             for (const langCode in translations) {
                 const option = document.createElement('option');
                 option.value = langCode;
@@ -975,130 +1507,30 @@
                 let trans;
                 try {
                     const response = await fetch(`../translations/${lang}.json?v=${Date.now()}`);
-                    if (!response.ok) {
-                        throw new Error(`Could not load translation file: ${lang}.json`);
-                    }
+                    if (!response.ok) throw new Error(`Could not load ${lang}.json`);
                     trans = await response.json();
                 } catch (error) {
-                    console.error(error);
-                    if (lang !== 'en') {
-                        console.log('Falling back to English');
-                        setLanguage('en');
-                    }
+                    if (lang !== 'en') setLanguage('en');
                     return;
                 }
 
                 document.querySelectorAll('[data-i18n-key]').forEach(elem => {
                     const key = elem.getAttribute('data-i18n-key');
-                    if (trans[key]) {
-                        elem.innerHTML = trans[key];
-                    }
+                    if (trans[key]) elem.innerHTML = trans[key];
                 });
 
-                // Set page language and direction
                 document.documentElement.lang = lang;
+                currentTrans = trans;
                 document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
 
-                // Re-initialize animated titles with translated text
-                document.querySelectorAll('.animated-title').forEach(title => {
-                    if (!title.hasAttribute('data-animated')) {
-                        const text = title.textContent.trim();
-                        title.innerHTML = ''; // Clear existing content
-                        const noSpaceLangs = ['zh', 'ja', 'th'];
-                        const splitCriteria = noSpaceLangs.includes(lang) ? '' : ' ';
-
-                        text.split(splitCriteria).forEach(part => {
-                            if (part) { // ensure no empty spans
-                                const span = document.createElement('span');
-                                span.textContent = part;
-                                title.appendChild(span);
-                                if (splitCriteria === ' ') title.appendChild(document.createTextNode(' '));
-                            }
-                        });
-                        animateTitle(title);
-                        title.setAttribute('data-animated', 'true');
-                    }
-                });
-
-                // Update mock calculations based on selected language if translations exist
-                if (trans.standardTitle) translationsMock.en.standardTitle = trans.standardTitle;
-                if (trans.standardDesc) translationsMock.en.standardDesc = trans.standardDesc;
-                if (trans.safeTitle) translationsMock.en.safeTitle = trans.safeTitle;
-                if (trans.safeDesc) translationsMock.en.safeDesc = trans.safeDesc;
-                if (trans.hotspotWarning) translationsMock.en.hotspotWarning = trans.hotspotWarning;
-                if (trans.spikeWarning) translationsMock.en.spikeWarning = trans.spikeWarning;
-                if (trans.safeStatus) translationsMock.en.safeStatus = trans.safeStatus;
-                
-                // Re-draw current route demo state to apply language change
-                const currentMode = btnSafe.style.boxShadow === 'none' ? 'standard' : 'safe';
-                triggerRouteAnimation(currentMode);
-
+                renderRoutePlanner();
                 localStorage.setItem('language', lang);
                 languageSelector.value = lang;
-                updateInteractiveHover();
             }
 
-            function animateTitle(title) {
-                const spans = title.querySelectorAll('span');
-                spans.forEach((span, index) => {
-                    setTimeout(() => {
-                        span.style.opacity = '1';
-                        span.style.transform = 'translateY(0)';
-                    }, index * 100);
-                });
-            }
-
-            languageSelector.addEventListener('change', (e) => {
-                // Reset animation state to allow re-animation on language change
-                document.querySelectorAll('.animated-title').forEach(title => {
-                    title.removeAttribute('data-animated');
-                    const spans = title.querySelectorAll('span');
-                    spans.forEach(s => { s.style.opacity = '0'; s.style.transform = 'translateY(20px)'; });
-                });
-                setLanguage(e.target.value);
-            });
-
-            // Set initial language based on local storage or browser settings
+            languageSelector.addEventListener('change', (e) => setLanguage(e.target.value));
             const initialLang = localStorage.getItem('language') || (Object.keys(translations).includes(navigator.language.split('-')[0]) ? navigator.language.split('-')[0] : 'en');
             setLanguage(initialLang);
-
-            // --- VIDEO MODAL LOGIC ---
-            const videoModal = document.getElementById('video-modal');
-
-            const closeModalBtn = document.getElementById('close-modal');
-            const modalBackdrop = document.getElementById('modal-backdrop');
-            const promoVideo = document.getElementById('promo-video');
-            const modalContent = document.getElementById('modal-content');
-
-            function openModal() {
-                videoModal.classList.remove('hidden');
-                // Trigger reflow for transition
-                void videoModal.offsetWidth;
-                videoModal.classList.add('active');
-                promoVideo.play();
-                document.body.style.overflow = 'hidden'; // Prevent background scrolling
-            }
-
-            function closeModal() {
-                videoModal.classList.remove('active');
-                setTimeout(() => {
-                    videoModal.classList.add('hidden');
-                    promoVideo.pause();
-                    promoVideo.currentTime = 0;
-                    document.body.style.overflow = '';
-                }, 300); // Match transition duration
-            }
-
-
-            closeModalBtn.addEventListener('click', closeModal);
-            modalBackdrop.addEventListener('click', closeModal);
-
-            // Close on Escape key
-            document.addEventListener('keydown', (e) => {
-                if (e.key === 'Escape' && !videoModal.classList.contains('hidden')) {
-                    closeModal();
-                }
-            });
         });
     </script>
 </body>

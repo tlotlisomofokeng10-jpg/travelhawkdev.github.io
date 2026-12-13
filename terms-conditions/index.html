@@ -5,10 +5,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title data-i18n-key="termsPageTitle">Terms and Conditions - TravelHawk</title>
-    <link rel="icon" type="image/png" href="../favicon.png">
+    <link rel="icon" type="image/png" href="../travelhawk-favicon.png?v=1">
 
     <!-- Global Vanilla CSS Design System -->
-    <link rel="stylesheet" href="../global.css">
+    <link rel="stylesheet" href="../global.css?v=22">
 
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
@@ -24,18 +24,17 @@
 
 <body>
 
-    <canvas id="cursor-canvas"></canvas>
-
     <!-- Header & Navigation -->
     <header id="site-header" style="position: sticky;">
         <div class="container flex justify-between items-center py-4">
-            <a href="../" class="flex items-center space-x-2">
-                <img src="../Untitled%20design%20(9).png" alt="TravelHawk Logo" class="w-10 h-10">
-                <span class="text-2xl font-bold text-slate-800 dark:text-white">TravelHawk</span>
+            <a href="../" class="flex items-center space-x-2" style="flex-shrink: 0;">
+                <img src="../travelhawk-logo.png?v=1" alt="TravelHawk Logo" class="w-10 h-10 rounded-xl">
+                <span class="text-2xl font-extrabold" style="color: var(--text-dark); font-family: var(--font-display); white-space: nowrap;">TravelHawk</span>
             </a>
-            <div class="flex items-center space-x-4">
-                <nav class="hidden md:flex items-center space-x-8">
-                    <a href="../#home" class="nav-link" data-i18n-key="navHome">Home</a>
+            <div class="flex items-center gap-4">
+                <nav aria-label="Primary" class="hidden md:flex items-center gap-6">
+                    <a href="../home/" class="nav-link" data-i18n-key="navHome">Home</a>
+                    <a href="../sources/" class="nav-link" data-i18n-key="footerSources">Data Sources</a>
                     <a href="../contact/" class="nav-link" data-i18n-key="navContact">Contact</a>
                 </nav>
                 <div class="relative">
@@ -50,20 +49,20 @@
     </header>
 
     <!-- Main Content -->
-    <main class="container py-24">
+    <main class="container py-16">
         <div class="max-w-4xl mx-auto legal-content">
             <h1 data-i18n-key="termsTitle">Terms and Conditions</h1>
-            <p class="text-slate-400 mb-10" data-i18n-key="termsLastUpdated">Last Updated: February 21, 2026</p>
+            <p class="text-slate-400 mb-10" data-i18n-key="termsLastUpdated">Last Updated: December 8, 2026</p>
 
             <h2 data-i18n-key="termsSection1Title">1. Acceptance of Terms</h2>
             <p data-i18n-key="termsSection1Para1">By downloading, installing, or using the TravelHawk mobile application (“the App”), or any of its white-labeled counterparts or B2B enterprise services, you agree to be bound by these Terms and Conditions (“Terms”). If you do not agree to these Terms, do not use the App. We may amend these Terms at any time by posting the amended terms in the App or on our website. Your continued use of the App after such posting will constitute your acceptance of the amended terms.</p>
 
             <h2 data-i18n-key="termsSection2Title">2. Description of Service</h2>
-            <p data-i18n-key="termsSection2Para1">TravelHawk provides users with real-time, location-based crime statistics, danger hotspots (such as Car Stoning zones), and safety alerts. The information provided is aggregated from various public and private sources and is intended for informational and educational purposes only. While we strive for accuracy, we do not guarantee the completeness, timeliness, or reliability of any information provided through the App.</p>
+            <p data-i18n-key="termsSection2Para1">TravelHawk provides users with real-time, location-based crime statistics, danger hotspots, and safety tools through Hawk Safety Modes (including Safe Navigation, Patrol Mode, and Sentinel Mode with Safe Zone, Trail Corridor, and Transit Watch) as well as Guardian SOS alerts. The information provided is aggregated from various public and private sources and is intended for informational and personal awareness purposes only. While we strive for accuracy, we do not guarantee the completeness, timeliness, or reliability of any information provided through the App.</p>
 
             <h2 data-i18n-key="termsSection3Title">3. Explicit Disclaimer of Liability for Personal Safety</h2>
-            <p data-i18n-key="termsSection3Para1"><strong>CAUTION</strong><br><strong>CRITICAL SAFETY NOTICE:</strong> TravelHawk is a supplementary informational tool, not a physical security service or a guarantee of safety. You acknowledge and agree that Skeep Technologies (Pty) Ltd, its affiliates, partners, and B2B clients cannot and do not guarantee your personal safety. Following the App’s recommendations, routing advice, or safety alerts (including but not limited to, staying in "Green Zones") does <strong>not</strong> immunize you from the risk of crime.</p>
-            <p data-i18n-key="termsSection3Para2">You remain solely responsible for your own safety and situational awareness at all times. Skeep Technologies (Pty) Ltd shall under no circumstances be held liable for any personal injury, death, mugging, theft, property damage, or any other loss or crime experienced by you or your companions, regardless of whether you were following the App’s guidance, using its safe routing features, or located in an area deemed "safe" by the App. Crime is inherently unpredictable, and the App's data may not reflect real-time, sudden, or unreported incidents.</p>
+            <p data-i18n-key="termsSection3Para1"><strong>CAUTION</strong><br><strong>CRITICAL SAFETY NOTICE:</strong> TravelHawk, including Safe Navigation, Patrol Mode, Sentinel Mode (Safe Zone, Trail Corridor, and Transit Watch), Pre-Alarm countdowns, Silent Duress, Floating SOS, and Guardian Network alerts, is a supplementary informational and personal awareness tool, not a physical security service, emergency dispatch center, or substitute for official emergency services (such as 10111, 112, or 911). You acknowledge and agree that Skeep Technologies (Pty) Ltd, its affiliates, partners, and B2B clients cannot and do not guarantee your personal safety, rescue, or emergency response. Following the App’s recommendations, routing advice, or safety alerts (including staying in "Green Zones") does <strong>not</strong> immunize you from the risk of crime.</p>
+            <p data-i18n-key="termsSection3Para2">You remain solely responsible for your own safety and situational awareness at all times. Skeep Technologies (Pty) Ltd shall under no circumstances be held liable for any personal injury, death, mugging, theft, property damage, or any other loss or crime experienced by you or your companions, regardless of whether you were following the App’s guidance, using Safe Navigation, Patrol Mode, or Sentinel Mode, or located in an area deemed "safe" by the App. Furthermore, Sentinel Mode, Silent Duress, Floating SOS, and Guardian alerts depend on device battery, GPS accuracy, cellular or internet connectivity, operating system background permissions, and Guardian availability; Skeep Technologies (Pty) Ltd is not liable for any delayed, failed, missed, or false alerts.</p>
 
             <h2 data-i18n-key="termsSection4Title">4. B2B, White-Label, and Corporate Accounts</h2>
             <p data-i18n-key="termsSection4Para1">Skeep Technologies (Pty) Ltd offers corporate packages, white-labeled versions of the App, and enterprise tiers.</p>
@@ -109,7 +108,7 @@
                 <a href="../sources/" data-i18n-key="footerSources">Data Sources</a>
             </div>
             <p class="text-sm" data-i18n-key="footerProductOf">A product of Skeep Technologies (Pty) Ltd.</p>
-            <p class="text-sm mt-2" data-i18n-key="footerCopyright">&copy; 2025 TravelHawk. All rights reserved.</p>
+            <p class="text-sm mt-2" data-i18n-key="footerCopyright">&copy; 2026 TravelHawk. All rights reserved.</p>
         </div>
     </footer>
 
@@ -131,69 +130,6 @@
             });
 
             // --- CANVAS CURSOR LOGIC ---
-            const isTouchDevice = window.matchMedia("(pointer: coarse)").matches;
-            const canvas = document.getElementById('cursor-canvas');
-
-            if (isTouchDevice) {
-                canvas.style.display = 'none';
-                document.body.style.cursor = 'auto';
-            } else {
-                document.body.classList.add('cursor-none');
-                const ctx = canvas.getContext('2d');
-                let mouse = { x: window.innerWidth / 2, y: window.innerHeight / 2 };
-                let trail = { x: window.innerWidth / 2, y: window.innerHeight / 2 };
-                let isHovering = false;
-                let currentRadius = 4;
-                let targetRadius = 4;
-                let rotation = 0;
-
-                function resizeCanvas() {
-                    canvas.width = window.innerWidth;
-                    canvas.height = window.innerHeight;
-                }
-                resizeCanvas();
-                window.addEventListener('resize', resizeCanvas);
-
-                window.addEventListener('mousemove', e => {
-                    mouse.x = e.clientX;
-                    mouse.y = e.clientY;
-                });
-
-                const interactiveElements = document.querySelectorAll('a, button, select');
-                interactiveElements.forEach(el => {
-                    el.addEventListener('mouseenter', () => isHovering = true);
-                    el.addEventListener('mouseleave', () => isHovering = false);
-                });
-
-                function animate() {
-                    const dx = mouse.x - trail.x;
-                    const dy = mouse.y - trail.y;
-                    trail.x += dx * 0.5;
-                    trail.y += dy * 0.5;
-                    targetRadius = isHovering ? 20 : 4;
-                    currentRadius += (targetRadius - currentRadius) * 0.3;
-                    ctx.clearRect(0, 0, canvas.width, canvas.height);
-                    const distance = Math.sqrt(dx * dx + dy * dy);
-                    const stretch = Math.min(distance / 150, 1);
-                    rotation = Math.atan2(dy, dx);
-                    ctx.save();
-                    ctx.translate(trail.x, trail.y);
-                    ctx.rotate(rotation);
-                    ctx.beginPath();
-                    ctx.ellipse(0, 0, currentRadius + stretch * 12, currentRadius - stretch * 3, 0, 0, 2 * Math.PI);
-                    if (isHovering) {
-                        ctx.strokeStyle = '#06b6d4';
-                        ctx.lineWidth = 2;
-                        ctx.stroke();
-                    } else {
-                        ctx.fillStyle = '#06b6d4';
-                        ctx.fill();
-                    }
-                    ctx.restore();
-                    requestAnimationFrame(animate);
-                }
-                animate();
-            }
 
             // --- LOCALIZATION SCRIPT ---
             const translations = {

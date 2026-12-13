@@ -5,10 +5,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Account &amp; Data Deletion - TravelHawk</title>
-    <link rel="icon" type="image/png" href="../favicon.png">
+    <link rel="icon" type="image/png" href="../travelhawk-favicon.png?v=1">
 
     <!-- Global Vanilla CSS Design System -->
-    <link rel="stylesheet" href="../global.css">
+    <link rel="stylesheet" href="../global.css?v=22">
 
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
@@ -24,19 +24,18 @@
 
 <body>
 
-    <canvas id="cursor-canvas"></canvas>
-
     <!-- Header & Navigation -->
     <header id="site-header" style="position: sticky;">
         <div class="container flex justify-between items-center py-4">
-            <a href="../" class="flex items-center space-x-2">
-                <img src="../Untitled%20design%20(9).png" alt="TravelHawk Logo" class="w-10 h-10">
-                <span class="text-2xl font-bold text-slate-800 dark:text-white">TravelHawk</span>
+            <a href="../" class="flex items-center space-x-2" style="flex-shrink: 0;">
+                <img src="../travelhawk-logo.png?v=1" alt="TravelHawk Logo" class="w-10 h-10 rounded-xl">
+                <span class="text-2xl font-extrabold" style="color: var(--text-dark); font-family: var(--font-display); white-space: nowrap;">TravelHawk</span>
             </a>
-            <div class="flex items-center space-x-4">
-                <nav class="hidden md:flex items-center space-x-8">
-                    <a href="../#home" class="nav-link">Home</a>
-                    <a href="../contact/" class="nav-link">Contact</a>
+            <div class="flex items-center gap-4">
+                <nav aria-label="Primary" class="hidden md:flex items-center gap-6">
+                    <a href="../home/" class="nav-link" data-i18n-key="navHome">Home</a>
+                    <a href="../sources/" class="nav-link" data-i18n-key="footerSources">Data Sources</a>
+                    <a href="../contact/" class="nav-link" data-i18n-key="navContact">Contact</a>
                 </nav>
                 <button id="theme-toggle" class="nav-link">
                     <i data-lucide="sun" class="w-6 h-6 hidden dark:inline"></i>
@@ -47,7 +46,7 @@
     </header>
 
     <!-- Main Content -->
-    <main class="container py-24">
+    <main class="container py-16">
         <div class="max-w-4xl mx-auto legal-content">
             <h1>Account &amp; Data Deletion</h1>
             <p class="text-slate-400 mb-10">TravelHawk by Skeep Technologies (Pty) Ltd</p>
